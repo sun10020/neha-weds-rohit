@@ -1,0 +1,334 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f8f3e9;
+  --color-sand: #f1e8d8;
+  --color-ivory: #fffdf7;
+  --color-gold: #b69a62;
+  --color-gold-dark: #8f7543;
+  --color-gold-light: #d9c79f;
+  --color-olive: #62694d;
+  --color-olive-dark: #4a5039;
+  --color-rose: #d99c9c;
+  --color-rose-dark: #b86f6f;
+  --color-blush: #f3dcd6;
+  --color-maroon: #8e1f2b;
+  --color-marigold: #e7a33e;
+  --color-ink: #514537;
+  --color-ink-dark: #342a22;
+  --color-ink-soft: #7a6a58;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-lato), "Lato", system-ui, sans-serif;
+  --font-script: var(--font-great-vibes), "Great Vibes", cursive;
+  --font-devanagari: var(--font-tiro), "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
+
+  --shadow-card: 0 1px 2px rgb(52 42 34 / 0.04), 0 12px 32px -12px rgb(52 42 34 / 0.18);
+  --shadow-soft: 0 20px 50px -24px rgb(52 42 34 / 0.35);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-sway: sway 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 3.5s ease-in-out infinite;
+  --animate-spin-slow: spin 80s linear infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes sway {
+    0%,
+    100% {
+      transform: rotate(-2deg);
+    }
+    50% {
+      transform: rotate(2deg);
+    }
+  }
+  @keyframes shimmer {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+  --paper-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    background-image: var(--paper-noise);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    color: var(--color-ink-dark);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgb(217 156 156 / 0.35);
+    color: var(--color-ink-dark);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+body.scroll-locked {
+  overflow: hidden;
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 10px 24px -12px rgb(143 117 67 / 0.9), 0 0 0 0 rgb(182 154 98 / 0.45);
+  }
+  50% {
+    box-shadow: 0 10px 24px -12px rgb(143 117 67 / 0.9), 0 0 0 10px rgb(182 154 98 / 0);
+  }
+}
+
+@keyframes eq {
+  from {
+    height: 4px;
+  }
+  to {
+    height: 16px;
+  }
+}
+
+.intro-fade {
+  animation: intro-fade 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.petal {
+  animation-name: petal-fall;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+.petal-sway {
+  animation: sway 3.2s ease-in-out infinite;
+}
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(var(--drift, 60px), 108vh, 0) rotate(var(--spin, 360deg));
+    opacity: 0;
+  }
+}
+
+/* Returning visitors skip the welcome screen with no flash (set by an inline script). */
+html[data-intro="seen"] [data-welcome-screen] {
+  display: none;
+}
+
+@layer components {
+  .paper {
+    background-color: var(--color-ivory);
+    background-image: var(--paper-noise);
+  }
+
+  .paper-sand {
+    background-color: var(--color-sand);
+    background-image: var(--paper-noise);
+  }
+
+  .section {
+    position: relative;
+    padding-block: clamp(4.5rem, 10vw, 8rem);
+    padding-inline: 1.25rem;
+  }
+
+  .container-narrow {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 72rem;
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-gold-dark);
+  }
+
+  .gold-text {
+    background: linear-gradient(120deg, #8f7543 0%, #c8ad73 35%, #a88a51 60%, #c9ad74 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Double gold rule frame used on cards */
+  .gold-frame {
+    position: relative;
+    border: 1px solid rgb(182 154 98 / 0.55);
+  }
+  .gold-frame::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgb(182 154 98 / 0.35);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    border-radius: 0.875rem;
+    border: 1px solid rgb(182 154 98 / 0.45);
+    background: rgb(255 253 247 / 0.92);
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    color: var(--color-ink-dark);
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .field::placeholder {
+    color: rgb(122 106 88 / 0.75);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 4px rgb(182 154 98 / 0.18);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-rose-dark);
+    box-shadow: 0 0 0 4px rgb(217 156 156 / 0.22);
+  }
+
+  .label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  .field-error {
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    color: #9b4b4b;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ───────── Print: only the formal invitation card ───────── */
+@media print {
+  @page {
+    size: A5 portrait;
+    margin: 0;
+  }
+  html,
+  body {
+    background: #fffdf7 !important;
+  }
+  body * {
+    visibility: hidden !important;
+  }
+  #formal-invitation-card,
+  #formal-invitation-card * {
+    visibility: visible !important;
+  }
+  #formal-invitation-card {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  [data-print-hide] {
+    display: none !important;
+  }
+}

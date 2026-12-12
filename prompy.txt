@@ -1,0 +1,1029 @@
+PROJECT: Premium Interactive Indian Wedding Website – Next.js + Vercel
+
+Act as a senior full-stack developer, creative UI/UX designer and frontend architect.
+
+I want to build a beautiful, premium, highly interactive Indian wedding invitation website using Next.js.
+
+The website should feel like a professionally designed luxury digital wedding invitation, inspired by the wedding invitation reference video provided.
+
+The design should combine traditional Indian wedding aesthetics with modern, elegant web experiences.
+
+This is not a simple wedding invitation landing page. Build a complete interactive wedding experience for guests.
+
+The website will be deployed on Vercel.
+
+For now, use dummy names, dummy future wedding dates, sample content and photo placeholders. All wedding information must be easily configurable later.
+
+---
+
+1. TECHNOLOGY STACK
+
+Use:
+
+- Next.js (latest stable version).
+- TypeScript.
+- Next.js App Router.
+- Tailwind CSS.
+- Framer Motion for animations.
+- Lucide React for icons.
+- React Hook Form.
+- Zod for validation.
+- next/image for image optimization.
+- Google Fonts for typography.
+- Google Drive API for wedding media uploads.
+- Vercel for deployment.
+
+Keep the architecture clean, modular, scalable and production-ready.
+
+Do not overengineer the application.
+
+---
+
+2. DESIGN AND VISUAL DIRECTION
+
+Create a luxurious, romantic, traditional Indian wedding aesthetic.
+
+The website should look like premium Indian wedding stationery transformed into an interactive website.
+
+Color Palette
+
+- Primary background: #F8F3E9
+- Secondary background: #F1E8D8
+- Ivory: #FFFDF7
+- Muted gold: #B69A62
+- Olive green: #62694D
+- Rose pink: #D99C9C
+- Primary text: #514537
+- Dark text: #342A22
+
+Visual Elements
+
+Use:
+
+- Watercolor floral illustrations.
+- Lotus flowers.
+- Roses and marigolds.
+- Botanical leaves.
+- Traditional Indian wedding motifs.
+- Decorative floral borders.
+- Subtle gold lines and ornamental dividers.
+- Paper textures.
+- Beautiful invitation cards.
+- Elegant serif typography.
+- Romantic illustrations.
+
+Use Cormorant Garamond for elegant headings and Lato or a similar clean font for body text.
+
+The website must feel warm, emotional, romantic and premium.
+
+Avoid generic SaaS-style UI, excessive gradients, cartoonish graphics and unnecessary bright colors.
+
+---
+
+3. WELCOME / INTRODUCTION SCREEN
+
+Create a beautiful full-screen wedding invitation introduction.
+
+Include:
+
+- Traditional Lord Ganesha illustration.
+- Floral decorations on the corners.
+- Text: "With the blessings of Lord Ganesha".
+- Bride and groom names.
+- Wedding date.
+- Short invitation message.
+- Beautiful animated envelope.
+- Button: "Open Wedding Invitation".
+
+When the guest clicks the button:
+
+1. Play an elegant envelope-opening animation.
+2. Reveal the invitation.
+3. Transition smoothly into the main website.
+4. Show subtle animated flower petals.
+5. Start background music only after guest interaction.
+
+Make thi****perience magical and memorable.
+
+---
+
+4. MAIN HERO SECTION
+
+Create an elegant full-screen hero section.
+
+Include:
+
+- Bride and groom names in large elegant typography.
+- Wedding announcement.
+- Wedding date.
+- Beautiful couple photograph placeholder.
+- Live countdown timer.
+- Scroll-down animation.
+
+The countdown must dynamically display:
+
+- Days
+- Hours
+- Minutes
+- Seconds
+
+Use the configured wedding date and a consistent timezone strategy.
+
+---
+
+5. OUR STORY SECTION
+
+Create a romantic section titled "Our Story".
+
+Include:
+
+- Introduction of the bride.
+- Introduction of the groom.
+- How we met.
+- Our journey together.
+- Engagement story.
+- Special memories.
+
+Use an elegant vertical timeline with floral illustrations.
+
+Use dummy content that can easily be replaced.
+
+---
+
+6. WEDDING CELEBRATIONS
+
+Create individual event invitation cards for:
+
+1. Mehndi Ceremony.
+2. Haldi Ceremony.
+3. Sangeet Night.
+4. Wedding Ceremony.
+5. Reception.
+
+Each event should have:
+
+- Event name.
+- Short romantic description.
+- Date.
+- Start time.
+- End time.
+- Venue name.
+- Venue address.
+- Event-specific illustration.
+- Event-specific theme colors.
+- Google Maps directions button.
+
+Event Themes
+
+- Mehndi: Green and botanical.
+- Haldi: Yellow and marigold.
+- Sangeet: Pink and festive gold.
+- Wedding: Red, ivory and gold.
+- Reception: Elegant champagne and blush.
+
+Use beautiful invitation-card layouts inspired by traditional Indian wedding stationery.
+
+All event information must be configurable.
+
+---
+
+7. PRE-WEDDING PHOTO GALLERY
+
+Create a premium photo gallery section.
+
+Include:
+
+- Responsive masonry gallery.
+- Horizontal image carousel.
+- Image lightbox.
+- Previous and next navigation.
+- Beautiful image transitions.
+- Photo captions.
+- Video placeholder section.
+
+Create clearly identifiable image placeholders.
+
+Do not generate fake photographs of the actual bride and groom.
+
+Centralize image paths so real photographs can be added easily later.
+
+Use lazy loading and optimized images.
+
+---
+
+8. FORMAL WEDDING INVITATION
+
+Create a dedicated formal invitation section.
+
+Include:
+
+- Couple names.
+- Family invitation message.
+- Wedding date.
+- Venue.
+- Decorative Indian floral borders.
+- Traditional typography.
+- Print-friendly invitation design.
+- Download or print option.
+
+Make this section look like a beautifully designed physical wedding invitation card.
+
+---
+
+9. WHATSAPP WEDDING GREETINGS
+
+Create a dedicated section called:
+
+"Send Your Love & Wishes ❤️"
+
+Guests should be able to send personalized wedding greetings directly through WhatsApp.
+
+Include:
+
+- Guest name input.
+- Optional relationship field.
+- Greeting message textarea.
+- Suggested greeting templates.
+- Live message preview.
+- Beautiful floral greeting card.
+- Send on WhatsApp button.
+
+When clicked:
+
+1. Validate the guest name and message.
+2. Generate a personalized WhatsApp message.
+3. Open WhatsApp using the official wa.me URL format.
+4. Prefill the message.
+5. Allow the guest to send it manually.
+
+Example:
+
+"Dear [Bride Name] & [Groom Name] ❤️
+
+Sending you both lots of love and congratulations!
+
+[Guest Name]
+
+[Personal Greeting]
+
+Wishing you a lifetime of happiness and beautiful memories together."
+
+Requirements:
+
+- Store WhatsApp number in the central wedding configuration.
+- Never hardcode phone numbers inside components.
+- Include a separate Share Wedding Invitation button.
+- Share the actual public website URL.
+- Make sharing work on mobile and desktop.
+
+Do not claim that a WhatsApp message has been sent automatically. The guest must confirm sending in WhatsApp.
+
+---
+
+10. WEDDING PHOTO AND VIDEO UPLOAD PORTAL
+
+Create a dedicated page:
+
+/share-memories
+
+Page title:
+
+"Every Picture Tells a Story"
+
+Subtitle:
+
+"Help us capture the moments we might miss. Share your beautiful photos and videos with us!"
+
+This is an important feature.
+
+Wedding guests should be able to upload their photographs and videos directly into the wedding owner's Google Drive.
+
+Upload Interface
+
+Include:
+
+- Guest name.
+- Optional phone number.
+- Event selection.
+- Multiple photo uploads.
+- Multiple video uploads.
+- Drag-and-drop upload.
+- Mobile file picker.
+- Image previews.
+- Video previews where supported.
+- Remove selected files.
+- File name and size display.
+- Upload progress.
+- Individual file status.
+- Overall progress.
+- Retry failed uploads.
+- Beautiful success animation.
+
+Event Selection
+
+Allow guests to select:
+
+- Mehndi.
+- Haldi.
+- Sangeet.
+- Wedding.
+- Reception.
+- Other.
+
+Supported Files
+
+Photos:
+
+- JPG.
+- JPEG.
+- PNG.
+- WEBP.
+- HEIC where properly supported or converted.
+
+Videos:
+
+- MP4.
+- MOV.
+- WEBM.
+
+Make upload limits configurable.
+
+Google Drive Integration
+
+All uploaded photos and videos must be saved in the wedding owner's Google Drive.
+
+Automatically organize files in this structure:
+
+Wedding Memories/
+Mehndi/
+Photos/
+Videos/
+Haldi/
+Photos/
+Videos/
+Sangeet/
+Photos/
+Videos/
+Wedding/
+Photos/
+Videos/
+Reception/
+Photos/
+Videos/
+Other/
+Photos/
+Videos/
+
+If folders do not exist, create them automatically.
+
+Technical requirements:
+
+- Integrate Google Drive API.
+- Use owner-authorized OAuth 2.0 authentication.
+- Keep credentials and refresh tokens on the server only.
+- Never expose Google credentials to frontend code.
+- Use environment variables for Drive configuration.
+- Use resumable uploads for large videos.
+- Initiate uploads securely from the server.
+- Upload large files directly to Google Drive using resumable upload sessions.
+- Do not proxy large video files through Vercel serverless functions.
+- Validate file extensions, MIME types and file sizes.
+- Add rate limiting.
+- Add optional wedding access code.
+- Prevent unauthorized uploads.
+- Handle interrupted uploads.
+- Handle failures gracefully.
+- Verify successful uploads with Google Drive.
+- Store guest name, event, filename, file type and timestamp as metadata.
+- Do not make the entire Google Drive publicly accessible.
+
+Use Google Workspace Shared Drive with an appropriately authorized service account if suitable, or owner-authorized OAuth for personal Google Drive.
+
+Upload Success Screen
+
+Display:
+
+"Your memories are now part of our story! ❤️"
+
+Show:
+
+- Guest name.
+- Number of successfully uploaded files.
+- Selected event.
+- Floral success animation.
+- Upload more memories button.
+- Return to wedding website button.
+
+Admin Upload Management
+
+Create an optional protected page:
+
+/admin/memories
+
+Include:
+
+- View uploaded files.
+- Filter by event.
+- Search guest names.
+- View upload timestamps.
+- Total photo count.
+- Total video count.
+- Open files in Google Drive.
+- Failed upload information.
+
+Protect the admin page with real authentication. Never rely on hiding the URL.
+
+---
+
+11. GUEST WISHES / DIGITAL GUESTBOOK
+
+Create a beautiful guest wishes section.
+
+Include:
+
+- Guest name.
+- Optional relationship.
+- Message textarea.
+- Submit button.
+- Elegant success animation.
+- Guest messages displayed in beautiful cards.
+
+For the initial version, use a demo mode with localStorage.
+
+Keep the architecture ready for future Supabase integration so messages can be stored permanently.
+
+Clearly distinguish demo storage from production storage.
+
+---
+
+12. WEDDING VENUE AND LOCATION
+
+Create a dedicated venue section.
+
+Include:
+
+- Venue name.
+- Full address.
+- Venue photograph placeholder.
+- Map preview or Google Maps embed.
+- Get Directions button.
+- Parking information.
+- Travel information.
+
+Make all details configurable.
+
+---
+
+13. ADDITIONAL PREMIUM FEATURES
+
+Add creative touches to make the experience memorable.
+
+Implement:
+
+1. Floating animated flower petals.
+2. Scroll-triggered animations.
+3. Animated floral decorations.
+4. Smooth section transitions.
+5. Live wedding countdown.
+6. Background music toggle.
+7. Envelope opening animation.
+8. WhatsApp invitation sharing.
+9. Personalized guest greetings.
+10. Event-specific color themes.
+11. Image gallery lightbox.
+12. Print-friendly invitation.
+13. Elegant loading experience.
+14. Responsive floating navigation.
+15. Back-to-top button.
+16. Reduced-motion accessibility suppor********ubtle hover effects.
+18. Beautiful decorative separators.
+19. Mobile-friendly navigation.
+20. Wedding-day countdown celebration animation.
+
+Avoid excessive animations that affect performance.
+
+---
+
+14. CENTRALIZED WEDDING CONFIGURATION
+
+Create:
+
+src/config/wedding.ts
+
+This file must contain all wedding information.
+
+Example:
+
+- Bride name.
+- Groom name.
+- Wedding date.
+- Wedding timezone.
+- Family names.
+- Introduction message.
+- Couple story.
+- Event dates.
+- Event times.
+- Event descriptions.
+- Event venues.
+- Main venue.
+- Venue address.
+- Google Maps URL.
+- WhatsApp number.
+- Greeting templates.
+- Social sharing message.
+- Gallery images.
+- Music path.
+- Upload settings.
+
+Use dummy names and dummy future dates for now.
+
+Changing the wedding details should not require modifying individual React components.
+
+---
+
+15. PROJECT STRUCTURE
+
+Use a modular structure similar to:
+
+src/
+app/
+layout.tsx
+page.tsx
+globals.css
+share-memories/
+page.tsx
+admin/
+memories/
+page.tsx
+api/
+upload/
+session/
+route.ts
+...
+
+components/
+intro/
+WelcomeScreen.tsx
+EnvelopeAnimation.tsx
+
+layout/
+  Navbar.tsx
+  Footer.tsx
+
+sections/
+  HeroSection.tsx
+  Countdown.tsx
+  OurStory.tsx
+  EventSection.tsx
+  EventCard.tsx
+  GallerySection.tsx
+  InvitationCard.tsx
+  WishesSection.tsx
+  WhatsAppGreetings.tsx
+  VenueSection.tsx
+
+uploads/
+  WeddingUploadForm.tsx
+  FileDropzone.tsx
+  FilePreview.tsx
+  UploadProgress.tsx
+  UploadSuccess.tsx
+
+animations/
+  FlowerPetals.tsx
+  ScrollReveal.tsx
+
+ui/
+  Button.tsx
+  SectionHeading.tsx
+  ImagePlaceholder.tsx
+
+config/
+wedding.ts
+
+lib/
+utils.ts
+date-utils.ts
+google-drive.ts
+upload-validation.ts
+upload-security.ts
+
+types/
+wedding.ts
+upload.ts
+
+public/
+images/
+couple/
+gallery/
+events/
+venue/
+illustrations/
+music/
+icons/
+
+Keep the project modular and maintainable.
+
+---
+
+16. RESPONSIVE DESIGN
+
+Mobile-first development i****tremely important.
+
+Most guests will open the website using WhatsApp on Android and iPhone.
+
+Ensure:
+
+- Perfect mobile layout.
+- Desktop and tablet compatibility.
+- No horizontal overflow.
+- Touch-friendly buttons.
+- Optimized image sizes.
+- Proper text scaling.
+- Responsive galleries.
+- Smooth mobile navigation.
+- Easy file selection from phones.
+- Upload progress visible on small screens.
+- No tiny text or cramped layouts.
+
+---
+
+17. PERFORMANCE AND SEO
+
+Implement:
+
+- Next.js metadata.
+- Open Graph metadata.
+- Social sharing previews.
+- Semantic HTML.
+- Accessible buttons and forms.
+- Image optimization.
+- Lazy loading.
+- Proper heading hierarchy.
+- Loading states.
+- Error handling.
+- Reduced-motion support.
+
+Ensure the production build succeeds.
+
+---
+
+18. VERCEL DEPLOYMENT
+
+Prepare everything for Vercel.
+
+Requirements:
+
+- Proper package.json scripts.
+- .env.example.
+- Environment variable validation.
+- No secrets committed.
+- No localhost URLs in production.
+- Vercel-compatible Next.js architecture.
+- Google Drive OAuth configuration documentation.
+- Production-ready error handling.
+- README with complete deployment steps.
+
+Google Drive credentials must be configured using Vercel environment variables.
+
+Do not assume Google Drive uploads work until tested with an actual Google account.
+
+---
+
+19. DEVELOPMENT INSTRUCTIONS
+
+Follow these rules:
+
+- Build the complete working project, not just a homepage mockup.
+- Do not put the entire application in one component.
+- Use reusable components.
+- Use TypeScript properly.
+- Keep naming consistent.
+- Avoid unnecessary dependencies.
+- Ensure every button performs its advertised action.
+- Do not use fake upload success.
+- Do not expose private credentials.
+- Do not make private Drive files public.
+- Keep all wedding data configurable.
+- Use placeholders for actual couple photos.
+- Ensure all pages are linked through navigation.
+- Do not leave broken links.
+- Make the entire website visually cohesive.
+
+If credentials are unavailable during development, implement a clearly labeled development-only upload simulation. Never present simulated uploads as real Google Drive uploads.
+
+---
+
+20. FINAL EXPECTED EXPERIENCE
+
+The final website should feel like a luxury custom-designed Indian wedding invitation.
+
+When someone opens the link, they should experience:
+
+1. A beautiful traditional welcome screen.
+2. An animated wedding invitation envelope.
+3. A romantic couple introduction.
+4. A live countdown.
+5. A beautiful story of the couple.
+6. Individual wedding celebration invitations.
+7. A premium pre-wedding gallery.
+8. A formal wedding invitation.
+9. WhatsApp greeting functionality.
+10. A wedding wishes guestbook.
+11. A Google Drive-powered photo and video upload portal.
+12. Wedding venue and directions.
+13. An elegant closing experience.
+
+Prioritize visual quality, typography, spacing, floral illustrations, animations and mobile usability.
+
+Start by creating the complete project structure and design system.
+
+Then implement every section, integrate all interactions, configure Google Drive integration, test the application, run the production build, fix all errors and provide a complete README.
+
+The final result must be ready for Vercel deployment after configuration.
+
+Do not stop after creating the homepage. Complete the entire application.
+
+Additional Development Requirements – Wedding WhatsApp Greetings & Google Drive Media Upload
+
+Extend the existing Indian wedding invitation website with two complete features.
+
+Do not redesign or remove existing sections. Maintain the existing premium ivory, floral, romantic Indian wedding design system.
+
+FEATURE 1: WhatsApp Wedding Greetings
+
+Create a dedicated section called "Send Your Love & Wishes".
+
+Requirements:
+
+1. Display an elegant greeting card with floral decorations.
+2. Include a guest name input.
+3. Include an optional relationship field.
+4. Include a message textarea.
+5. Add beautiful suggested greeting templates.
+6. Add a live message preview.
+7. Add a "Send on WhatsApp" button.
+
+When clicked:
+
+- Validate the guest name and message.
+- Construct a personalized WhatsApp message.
+- Open WhatsApp using the official wa.me URL format.
+- Prefill the message and wedding couple details.
+- Allow the guest to send the message manually.
+
+Example:
+
+"Dear [Bride Name] & [Groom Name] ❤️
+
+[Guest Name] sends you lots of love and wishes!
+
+[Greeting Message]
+
+Wishing you a lifetime of happiness and togetherness!"
+
+Configuration:
+
+- Store the couple's WhatsApp number in src/config/wedding.ts.
+- Store default greeting templates in configuration.
+- Never hardcode phone numbers in components.
+
+Also provide a separate "Share Wedding Invitation" WhatsApp button that shares the public wedding website URL.
+
+Important:
+WhatsApp messages must not be claimed as sent automatically. The guest must confirm sending inside WhatsApp.
+
+FEATURE 2: Wedding Photos & Videos Upload Portal
+
+Create a dedicated route:
+
+/share-memories
+
+Page title:
+
+"Every Picture Tells a Story"
+
+Subtitle:
+
+"Help us capture the moments we might miss. Share your beautiful photos and videos with us!"
+
+Create a premium upload experience matching the wedding website.
+
+Upload Interface
+
+Include:
+
+- Guest name.
+- Optional phone number.
+- Event selector.
+- Multiple photo selection.
+- Multiple video selection.
+- Drag-and-drop upload area.
+- Mobile file picker support.
+- Selected file previews.
+- Remove individual selected files.
+- File size display.
+- Upload progress indicator.
+- Individual file upload status.
+- Overall upload progress.
+- Success animation.
+- Clear error messages.
+- Upload another button.
+
+Supported formats:
+
+Photos:
+
+- JPG
+- JPEG
+- PNG
+- WEBP
+- HEIC, only if properly supported or converted.
+
+Videos:
+
+- MP4
+- MOV
+- WEBM
+
+Make file size limits configurable.
+
+Google Drive Integration
+
+All uploaded media must be stored in the wedding owner's Google Drive.
+
+Use Google Drive API.
+
+Create a modular server-side integration.
+
+Suggested folder structure:
+
+Wedding Memories/
+Mehndi/
+Photos/
+Videos/
+Haldi/
+Photos/
+Videos/
+Sangeet/
+Photos/
+Videos/
+Wedding/
+Photos/
+Videos/
+Reception/
+Photos/
+Videos/
+Other/
+Photos/
+Videos/
+
+If folders do not exist, automatically create them.
+
+Requirements:
+
+1. Authenticate the owner's Google Drive securely using OAuth 2.0.
+2. Keep OAuth credentials and refresh token****clusively on the server.
+3. Store the root wedding folder ID in environment variables.
+4. Never expose Google credentials to the frontend.
+5. Use Google Drive resumable uploads for large videos.
+6. Upload directly from the browser to Google Drive using securely initiated resumable sessions.
+7. Do not proxy large video files through Vercel serverless functions.
+8. Validate MIME type*****tensions and file sizes on the server.
+9. Restrict upload frequency and add rate limiting.
+10. Add an optional wedding access code.
+11. Do not expose the owner's Drive folder or private files publicly.
+12. Handle failed and interrupted uploads gracefully.
+13. Provide retry functionality.
+14. Save upload metadata including guest name, event, original filename, file type and upload timestamp.
+15. Prevent duplicate submissions where possible.
+
+Upload Security
+
+Implement:
+
+- Server-side validation.
+- Secure session initiation.
+- Access-code verification.
+- Rate limiting.
+- Upload authorization.
+- Safe filename handling.
+- Appropriate Google Drive permissions.
+- Environment variable validation.
+
+Never trust frontend-only validation.
+
+Fo******rsonal Google Drive, use owner-authorized OAuth credentials. Alternatively, support a Google Workspace Shared Drive with a service account and appropriate permissions.
+
+Do not make files publicly accessible just to enable uploads.
+
+Environment Variables
+
+Create an .env.example containing placeholders for:
+
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_REDIRECT_URI=
+GOOGLE_REFRESH_TOKEN=
+GOOGLE_DRIVE_ROOT_FOLDER_ID=
+WEDDING_UPLOAD_ACCESS_CODE=
+
+Never commit actual credentials.
+
+Suggested API Routes
+
+Create suitable server-side routes:
+
+POST /api/upload/session
+POST /api/upload/complete
+POST /api/upload/verify
+
+Use the appropriate route design for resumable uploads and completion verification.
+
+Do not assume that an upload succeeded until Google Drive confirms it.
+
+Admin Upload Management
+
+Create an optional protected admin page:
+
+/admin/memories
+
+Features:
+
+- View upload records.
+- Filter by event.
+- Search guest names.
+- View upload timestamps.
+- Open files in Google Drive.
+- View upload failures.
+- Display total photo and video counts.
+
+Protect this page with proper authentication. Do not rely on hiding the URL.
+
+Upload Success Experience
+
+After successful upload, display:
+
+"Your memories are now part of our story! ❤️"
+
+Show:
+
+- Guest name.
+- Number of files uploaded.
+- Event selected.
+- Beautiful floral success animation.
+- Upload more memories button.
+- Return to wedding website button.
+
+Technical Architecture
+
+Keep Google Drive logic separate from React components.
+
+Suggested modules:
+
+src/
+app/
+share-memories/
+page.tsx
+admin/
+memories/
+page.tsx
+api/
+upload/
+session/
+route.ts
+complete/
+route.ts
+verify/
+route.ts
+
+lib/
+google-drive.ts
+upload-validation.ts
+upload-security.ts
+
+components/
+uploads/
+WeddingUploadForm.tsx
+FileDropzone.tsx
+UploadProgress.tsx
+UploadSuccess.tsx
+FilePreview.tsx
+
+Use TypeScript and proper error handling.
+
+IMPORTANT DEVELOPMENT INSTRUCTIONS
+
+- The existing wedding website must continue working.
+- Do not replace existing sections.
+- Integrate the new features into existing navigation.
+- Add a "Share Memories" navigation link.
+- Add a "Send Wishes on WhatsApp" button in the hero and footer.
+- Maintain mobile-first responsiveness.
+- Make the upload interface particularly easy to use on Android and iPhone.
+- Ensure Google Drive uploads actually work; do not simulate successful uploads.
+- If Google OAuth credentials are unavailable, show a clear configuration message and retain a development-only upload simulation.
+- Do not claim that the production upload feature is ready until it has been tested against a real Google Drive account.
+- Update README with Google Cloud project setup, OAuth configuration, Drive API activation and Vercel environment variable instructions.
+
+Finally, run the production build, fix all TypeScript and runtime errors, and verify both features end to end.

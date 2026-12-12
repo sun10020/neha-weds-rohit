@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+  <defs>
+    <radialGradient id="bg" cx="40%" cy="35%" r="85%"><stop offset="0%" stop-color="#fffdf7"/><stop offset="55%" stop-color="#f6e3dc"/><stop offset="100%" stop-color="#ead2c2"/></radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="48"/></filter>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#bg)"/>
+  <circle cx="180" cy="180" r="336.00000000000006" fill="#d99c9c" opacity="0.16" filter="url(#soft)"/>
+  <circle cx="1080" cy="1380" r="384" fill="#d99c9c" opacity="0.14" filter="url(#soft)"/>
+  <path transform="translate(72 1350) rotate(-40)" d="M0,0 C79.2,-79.2 198,-68.64 264,0 C198,63.36 79.2,73.92 0,0Z" fill="#8e9a6b" opacity="0.55"/><path transform="translate(96 1395) rotate(-75)" d="M0,0 C64.8,-64.8 162,-56.160000000000004 216,0 C162,51.839999999999996 64.8,60.480000000000004 0,0Z" fill="#62694d" opacity="0.55"/>
+  <path transform="translate(1128 150) rotate(140)" d="M0,0 C79.2,-79.2 198,-68.64 264,0 C198,63.36 79.2,73.92 0,0Z" fill="#8e9a6b" opacity="0.55"/><path transform="translate(1104 105.00000000000001) rotate(105)" d="M0,0 C64.8,-64.8 162,-56.160000000000004 216,0 C162,51.839999999999996 64.8,60.480000000000004 0,0Z" fill="#62694d" opacity="0.55"/>
+  <rect x="60" y="60" width="1080" height="1380" fill="none" stroke="#b69a62" stroke-opacity="0.55" stroke-width="2"/>
+  <g transform="translate(600 678) scale(2.857142857142857)" fill="none" stroke="#d99c9c" stroke-width="3">
+            <circle cx="-30" cy="-40" r="30"/><circle cx="34" cy="-34" r="28"/>
+            <path d="M-90,60 C-90,10 30,10 30,60"/><path d="M-20,60 C-10,16 100,16 100,60"/>
+            <path d="M2,-86 C-6,-98 8,-104 12,-94 C16,-104 30,-98 22,-86 L12,-76Z" fill="#d99c9c" opacity=".6"/></g>
+  <text x="600" y="990" text-anchor="middle" font-family="Georgia, 'Cormorant Garamond', serif" font-size="90" fill="#514537">Couple Portrait</text>
+  <text x="600" y="1086" text-anchor="middle" font-family="Arial, sans-serif" font-size="40.800000000000004" letter-spacing="2" fill="#7a6a58">PHOTO PLACEHOLDER</text>
+  <text x="600" y="1146" text-anchor="middle" font-family="Arial, sans-serif" font-size="33.6" fill="#7a6a58">Replace /public/images/couple/hero.jpg</text>
+</svg>

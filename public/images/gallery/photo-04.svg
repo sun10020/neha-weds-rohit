@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+  <defs>
+    <radialGradient id="bg" cx="40%" cy="35%" r="85%"><stop offset="0%" stop-color="#fffdf7"/><stop offset="55%" stop-color="#fbf0dc"/><stop offset="100%" stop-color="#f1dfbd"/></radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="40"/></filter>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#bg)"/>
+  <circle cx="150" cy="120" r="280" fill="#c8ad73" opacity="0.16" filter="url(#soft)"/>
+  <circle cx="900" cy="920" r="320" fill="#c8ad73" opacity="0.14" filter="url(#soft)"/>
+  <path transform="translate(60 900) rotate(-40)" d="M0,0 C66,-66 165,-57.2 220,0 C165,52.8 66,61.60000000000001 0,0Z" fill="#8e9a6b" opacity="0.55"/><path transform="translate(80 930) rotate(-75)" d="M0,0 C54,-54 135,-46.800000000000004 180,0 C135,43.199999999999996 54,50.400000000000006 0,0Z" fill="#62694d" opacity="0.55"/>
+  <path transform="translate(940 100) rotate(140)" d="M0,0 C66,-66 165,-57.2 220,0 C165,52.8 66,61.60000000000001 0,0Z" fill="#8e9a6b" opacity="0.55"/><path transform="translate(920 70) rotate(105)" d="M0,0 C54,-54 135,-46.800000000000004 180,0 C135,43.199999999999996 54,50.400000000000006 0,0Z" fill="#62694d" opacity="0.55"/>
+  <rect x="50" y="50" width="900" height="900" fill="none" stroke="#b69a62" stroke-opacity="0.55" stroke-width="2"/>
+  <g transform="translate(500 440) scale(2.380952380952381)" fill="none" stroke="#c8ad73" stroke-width="3">
+            <circle cx="-30" cy="-40" r="30"/><circle cx="34" cy="-34" r="28"/>
+            <path d="M-90,60 C-90,10 30,10 30,60"/><path d="M-20,60 C-10,16 100,16 100,60"/>
+            <path d="M2,-86 C-6,-98 8,-104 12,-94 C16,-104 30,-98 22,-86 L12,-76Z" fill="#c8ad73" opacity=".6"/></g>
+  <text x="500" y="700" text-anchor="middle" font-family="Georgia, 'Cormorant Garamond', serif" font-size="75" fill="#514537">Pre-wedding Photo 4</text>
+  <text x="500" y="780" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" letter-spacing="2" fill="#7a6a58">PHOTO PLACEHOLDER</text>
+  <text x="500" y="830" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" fill="#7a6a58">Replace /public/images/gallery/photo-04.jpg</text>
+</svg>
