@@ -47,14 +47,25 @@ Status legend: ⬜ todo · 🟨 in progress · ✅ done · ⚠️ needs owner ac
 ## Phase 4 — Quality
 | # | Task | Status |
 |---|------|--------|
-| 4.1 | Lint + typecheck + production build | 🟨 |
-| 4.2 | Playwright e2e (mobile + desktop) | ⬜ |
-| 4.3 | Visual review via screenshots, polish | ⬜ |
-| 4.4 | SEO/OG/a11y review | ⬜ |
+| 4.1 | Lint + typecheck + production build | ✅ |
+| 4.2 | Playwright e2e (mobile + desktop) | ✅ |
+| 4.3 | Visual review via screenshots, polish | ✅ |
+| 4.4 | SEO/OG/a11y review | ✅ |
 
 ## Phase 5 — Delivery
 | # | Task | Status |
 |---|------|--------|
-| 5.1 | README (setup, Google Cloud, OAuth, Vercel) | ⬜ |
+| 5.1 | README (setup, Google Cloud, OAuth, Vercel) | ✅ |
 | 5.2 | `.env.example` | ✅ |
 | 5.3 | Real Google Drive upload test | ⚠️ owner |
+
+## Verification log
+- Lint, typecheck and production build: clean.
+- Playwright: 44/44 passing (mobile Pixel 7 + desktop Chrome) against a production build and a mock Google Drive server.
+- Real Google Drive upload: not yet tested (needs the owner's Google account).
+
+## Next up (owner)
+- Replace sample content in src/config/wedding.ts: dates, venues, WhatsApp number, story, bios, parents' names.
+- Add real photos and a licensed song.
+- Google Cloud + OAuth setup, then a real upload test from Android and iPhone.
+- Deploy to Vercel and set environment variables.
