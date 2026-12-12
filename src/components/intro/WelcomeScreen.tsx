@@ -11,11 +11,15 @@ import { FloralCorner } from "@/components/illustrations/FloralCorner";
 import { Mandala } from "@/components/illustrations/Mandala";
 import { OrnamentDivider } from "@/components/illustrations/OrnamentDivider";
 import { useExperience } from "@/components/providers/ExperienceProvider";
+import { LanguageToggle } from "@/i18n/LanguageToggle";
+import { T } from "@/i18n/T";
+import { useInvitedGuest } from "@/lib/invited-guest";
 import { EnvelopeAnimation, type EnvelopePhase } from "./EnvelopeAnimation";
 
 /** Full-screen ceremonial welcome with the envelope reveal. */
 export function WelcomeScreen() {
   const { introDone, completeIntro, startMusic } = useExperience();
+  const invitedGuest = useInvitedGuest();
   const reduceMotion = useReducedMotion();
   const [phase, setPhase] = useState<EnvelopePhase>("closed");
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -68,6 +72,10 @@ export function WelcomeScreen() {
           <FloralCorner corner="bottom-right" className="fixed -bottom-4 -right-4 w-32 animate-[sway_10s_ease-in-out_infinite] sm:w-52 lg:w-64" />
           <Mandala className="fixed left-1/2 top-1/2 w-[46rem] max-w-none -translate-x-1/2 -translate-y-1/2 animate-spin-slow opacity-[0.13]" />
 
+          <div className="fixed right-3 top-3 z-10 sm:right-5 sm:top-5">
+            <LanguageToggle />
+          </div>
+
           <div className="relative mx-auto flex min-h-dvh max-w-xl flex-col items-center justify-center px-6 py-8 text-center">
             <div className="intro-fade" style={{ animationDelay: "0.1s" }}>
               <Ganesha className="mx-auto w-16 sm:w-20" />
@@ -76,27 +84,33 @@ export function WelcomeScreen() {
               </p>
             </div>
 
+            {invitedGuest && (
+              <p className="intro-fade mt-2 font-serif text-xl italic text-ink" style={{ animationDelay: "0.25s" }} data-testid="invited-guest">
+                <T vars={{ name: invitedGuest }}>{"Dear {name},"}</T>
+              </p>
+            )}
+
             <p className="eyebrow intro-fade mt-2 tracking-[0.2em] sm:mt-3" style={{ animationDelay: "0.35s" }}>
-              {wedding.intro.blessing}
+              <T>{wedding.intro.blessing}</T>
             </p>
 
             <h2 id="welcome-title" className="intro-fade mt-3 sm:mt-4" style={{ animationDelay: "0.6s" }}>
               <span className="font-script text-[2.75rem] leading-[1.1] text-ink-dark sm:block sm:text-[4.2rem]">
-                {wedding.bride.firstName}
+                <T>{wedding.bride.firstName}</T>
               </span>
               <span className="gold-text mx-2 font-script text-4xl leading-none sm:mx-0 sm:block sm:text-5xl">&amp;</span>
               <span className="font-script text-[2.75rem] leading-[1.1] text-ink-dark sm:block sm:text-[4.2rem]">
-                {wedding.groom.firstName}
+                <T>{wedding.groom.firstName}</T>
               </span>
             </h2>
 
             <div className="intro-fade" style={{ animationDelay: "0.85s" }}>
               <OrnamentDivider className="mt-2" />
               <p className="mt-2 font-serif text-xl font-semibold tracking-wide text-ink-dark sm:text-2xl">
-                {formatLongDate(wedding.weddingDate)}
+                <T hi={formatLongDate(wedding.weddingDate, "hi")}>{formatLongDate(wedding.weddingDate)}</T>
               </p>
               <p className="mx-auto mt-1 max-w-sm font-serif text-lg italic leading-snug text-ink-soft">
-                {wedding.intro.invitationMessage}
+                <T>{wedding.intro.invitationMessage}</T>
               </p>
             </div>
 
@@ -114,9 +128,11 @@ export function WelcomeScreen() {
                 icon={<MailOpen aria-hidden className="size-5" />}
                 className="animate-[glow_2.8s_ease-in-out_infinite]"
               >
-                {phase === "closed" ? wedding.intro.buttonLabel : "Opening…"}
+                <T>{phase === "closed" ? wedding.intro.buttonLabel : "Opening…"}</T>
               </Button>
-              <p className="mt-3 text-xs tracking-wide text-ink-soft">Best experienced with sound on 🎶</p>
+              <p className="mt-3 text-xs tracking-wide text-ink-soft">
+                <T>Best experienced with sound on 🎶</T>
+              </p>
             </div>
           </div>
         </motion.div>

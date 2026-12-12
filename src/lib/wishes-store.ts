@@ -11,15 +11,13 @@ export interface Wish {
 export type NewWish = Omit<Wish, "id" | "createdAt">;
 
 /**
- * Storage abstraction for the guestbook. The demo implementation keeps wishes
- * in the guest's own browser. To store wishes permanently, implement this
- * interface with Supabase (see README → "Guestbook: moving to Supabase") and
- * return it from `getWishesStore()`.
+ * Storage abstraction for the guestbook.
+ * - RemoteWishesStore: permanent and shared with everyone (stored in the couple's Google Drive via /api/wishes).
+ * - LocalStorageWishesStore: demo fallback when Drive isn't configured — wishes stay in this browser only.
+ * Another backend (e.g. Supabase) only needs to implement this interface.
  */
 export interface WishesStore {
   readonly kind: "demo-local" | "remote";
-  /** Shown to guests so they know where wishes are stored. */
-  readonly description: string;
   list(): Promise<Wish[]>;
   add(wish: NewWish): Promise<Wish>;
 }
@@ -31,7 +29,6 @@ function newId(): string {
 
 export class LocalStorageWishesStore implements WishesStore {
   readonly kind = "demo-local" as const;
-  readonly description = "Demo mode: wishes are saved only in this browser and are not visible to the couple or other guests.";
 
   async list(): Promise<Wish[]> {
     try {
@@ -51,7 +48,37 @@ export class LocalStorageWishesStore implements WishesStore {
   }
 }
 
-export function getWishesStore(): WishesStore {
-  // Future: if (process.env.NEXT_PUBLIC_WISHES_BACKEND === "supabase") return new SupabaseWishesStore(...)
+export class RemoteWishesStore implements WishesStore {
+  readonly kind = "remote" as const;
+
+  constructor(private readonly initial: Wish[]) {}
+
+  async list(): Promise<Wish[]> {
+    return this.initial;
+  }
+
+  async add(input: NewWish): Promise<Wish> {
+    const res = await fetch("/api/wishes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    });
+    const json = (await res.json().catch(() => ({}))) as { wish?: Wish; error?: string };
+    if (!res.ok || !json.wish) throw new Error(json.error ?? "We couldn't save your wish. Please try again.");
+    return json.wish;
+  }
+}
+
+/** Uses the permanent guestbook when the server has it configured, otherwise the demo store. */
+export async function resolveWishesStore(): Promise<WishesStore> {
+  try {
+    const res = await fetch("/api/wishes", { cache: "no-store" });
+    if (res.ok) {
+      const json = (await res.json()) as { mode: "remote" | "demo"; wishes: Wish[] };
+      if (json.mode === "remote") return new RemoteWishesStore(json.wishes);
+    }
+  } catch {
+    /* offline or API unavailable — fall back to demo */
+  }
   return new LocalStorageWishesStore();
 }

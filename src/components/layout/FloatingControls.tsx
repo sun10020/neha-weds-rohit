@@ -4,8 +4,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUp, Music2, VolumeX } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useOptionalExperience } from "@/components/providers/ExperienceProvider";
+import { useT } from "@/i18n/client";
 
 export function BackToTop() {
+  const t = useT();
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 700);
@@ -19,7 +21,7 @@ export function BackToTop() {
         <motion.button
           data-print-hide
           type="button"
-          aria-label="Back to top"
+          aria-label={t("Back to top")}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 grid size-12 place-items-center rounded-full border border-gold/50 bg-ivory/90 text-gold-dark shadow-[var(--shadow-card)] backdrop-blur transition hover:bg-gold hover:text-ivory"
           initial={{ opacity: 0, y: 16 }}
@@ -35,6 +37,7 @@ export function BackToTop() {
 
 export function MusicToggle() {
   const experience = useOptionalExperience();
+  const t = useT();
   if (!experience || !experience.introDone || !experience.musicAvailable) return null;
   const { musicPlaying, toggleMusic } = experience;
   return (
@@ -43,7 +46,7 @@ export function MusicToggle() {
       type="button"
       onClick={toggleMusic}
       aria-pressed={musicPlaying}
-      aria-label={musicPlaying ? "Pause background music" : "Play background music"}
+      aria-label={t(musicPlaying ? "Pause background music" : "Play background music")}
       className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-40 flex h-12 items-center gap-2 rounded-full border border-gold/50 bg-ivory/90 px-4 text-gold-dark shadow-[var(--shadow-card)] backdrop-blur transition hover:bg-ivory"
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}

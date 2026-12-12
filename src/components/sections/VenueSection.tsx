@@ -6,6 +6,7 @@ import { FloralCorner } from "@/components/illustrations/FloralCorner";
 import { ButtonLink } from "@/components/ui/Button";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { T } from "@/i18n/T";
 
 export function VenueSection() {
   const { venue } = wedding;
@@ -21,22 +22,22 @@ export function VenueSection() {
           <ScrollReveal className="paper gold-frame flex flex-col overflow-hidden rounded-[2rem] shadow-[var(--shadow-card)]">
             <ImagePlaceholder image={venue.photo} sizes="(max-width: 1024px) 100vw, 50vw" className="aspect-[3/2]" />
             <div className="flex flex-1 flex-col p-6 sm:p-8">
-              <p className="font-serif text-xl italic leading-relaxed text-ink">{venue.description}</p>
+              <p className="font-serif text-xl italic leading-relaxed text-ink"><T>{venue.description}</T></p>
               <address className="mt-5 flex gap-3 not-italic text-ink-dark">
                 <MapPin className="mt-1 size-5 shrink-0 text-gold" aria-hidden />
                 <span>
-                  <strong className="block">{venue.name}</strong>
-                  {venue.addressLines.join(", ")}
+                  <strong className="block"><T>{venue.name}</T></strong>
+                  <T>{venue.addressLines.join(", ")}</T>
                   <br />
-                  {venue.city}
+                  <T>{venue.city}</T>
                 </span>
               </address>
               <div className="mt-auto flex flex-wrap gap-3 pt-6">
                 <ButtonLink href={directions} external variant="primary" icon={<Navigation className="size-4" aria-hidden />}>
-                  Get Directions
+                  <T>Get Directions</T>
                 </ButtonLink>
                 <ButtonLink href={googleMapsSearchUrl(venue.mapsQuery)} external variant="outline" icon={<MapPin className="size-4" aria-hidden />}>
-                  Open in Google Maps
+                  <T>Open in Google Maps</T>
                 </ButtonLink>
               </div>
             </div>
@@ -56,26 +57,26 @@ export function VenueSection() {
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           <ScrollReveal className="paper rounded-3xl border border-gold/30 p-6 shadow-[var(--shadow-card)]">
             <h3 className="flex items-center gap-2 text-2xl font-semibold">
-              <Car className="size-5 text-gold" aria-hidden /> Parking
+              <Car className="size-5 text-gold" aria-hidden /> <T>Parking</T>
             </h3>
             <ul className="mt-4 space-y-2 text-[0.95rem]">
               {venue.parking.map((p) => (
                 <li key={p} className="flex gap-2">
                   <span className="mt-2.5 size-1.5 shrink-0 rotate-45 bg-gold" aria-hidden />
-                  {p}
+                  <T>{p}</T>
                 </li>
               ))}
             </ul>
           </ScrollReveal>
           <ScrollReveal delay={0.08} className="paper rounded-3xl border border-gold/30 p-6 shadow-[var(--shadow-card)]">
             <h3 className="flex items-center gap-2 text-2xl font-semibold">
-              <Plane className="size-5 text-gold" aria-hidden /> Getting There
+              <Plane className="size-5 text-gold" aria-hidden /> <T>Getting There</T>
             </h3>
             <dl className="mt-4 space-y-3 text-[0.95rem]">
               {venue.travel.map((t) => (
                 <div key={t.title}>
-                  <dt className="font-bold text-ink-dark">{t.title}</dt>
-                  <dd>{t.detail}</dd>
+                  <dt className="font-bold text-ink-dark"><T>{t.title}</T></dt>
+                  <dd><T>{t.detail}</T></dd>
                 </div>
               ))}
             </dl>
@@ -83,9 +84,9 @@ export function VenueSection() {
           {venue.accommodation && (
             <ScrollReveal delay={0.16} className="paper rounded-3xl border border-gold/30 p-6 shadow-[var(--shadow-card)]">
               <h3 className="flex items-center gap-2 text-2xl font-semibold">
-                <BedDouble className="size-5 text-gold" aria-hidden /> Stay
+                <BedDouble className="size-5 text-gold" aria-hidden /> <T>Stay</T>
               </h3>
-              <p className="mt-4 text-[0.95rem]">{venue.accommodation}</p>
+              <p className="mt-4 text-[0.95rem]"><T>{venue.accommodation}</T></p>
             </ScrollReveal>
           )}
         </div>

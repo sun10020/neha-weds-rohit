@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { AlertCircle, CheckCircle2, Copy, FileImage, Film, Loader2, RotateCcw, X } from "lucide-react";
+import { useState } from "react";
 import { formatBytes, cn } from "@/lib/utils";
 import type { UploadItem } from "./types";
 
@@ -27,6 +28,7 @@ interface FilePreviewProps {
 
 export function FilePreview({ item, locked, simulated, onRemove, onRetry, onAllowDuplicate }: FilePreviewProps) {
   const pct = item.file.size ? Math.round((item.uploadedBytes / item.file.size) * 100) : 0;
+  const [previewFailed, setPreviewFailed] = useState(false);
   const busy = item.status === "preparing" || item.status === "uploading" || item.status === "verifying";
 
   return (
@@ -43,14 +45,14 @@ export function FilePreview({ item, locked, simulated, onRemove, onRetry, onAllo
       data-status={item.status}
     >
       <div className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-sand sm:size-24">
-        {item.previewUrl && item.kind === "photo" && (
+        {item.previewUrl && !previewFailed && item.kind === "photo" && (
           // eslint-disable-next-line @next/next/no-img-element -- local object URL preview
-          <img src={item.previewUrl} alt="" className="h-full w-full object-cover" />
+          <img src={item.previewUrl} alt="" className="h-full w-full object-cover" onError={() => setPreviewFailed(true)} />
         )}
-        {item.previewUrl && item.kind === "video" && (
-          <video src={item.previewUrl} muted playsInline preload="metadata" className="h-full w-full object-cover" />
+        {item.previewUrl && !previewFailed && item.kind === "video" && (
+          <video src={item.previewUrl} muted playsInline preload="metadata" className="h-full w-full object-cover" onError={() => setPreviewFailed(true)} />
         )}
-        {!item.previewUrl && (
+        {(!item.previewUrl || previewFailed) && (
           <div className="grid h-full w-full place-items-center text-gold-dark">
             {item.kind === "video" ? <Film className="size-8" aria-hidden /> : <FileImage className="size-8" aria-hidden />}
           </div>

@@ -20,7 +20,7 @@ const schema = z.object({
  * folder with the expected size before the guest is told it succeeded.
  */
 export async function POST(req: NextRequest) {
-  const blocked = guard(req, "complete", 400, 15 * 60_000);
+  const blocked = await guard(req, "complete", 400, 15 * 60_000);
   if (blocked) return blocked;
   const { config: drive } = getDriveEnv();
   if (!drive) return jsonError(503, "Uploads aren't configured.", "not_configured");

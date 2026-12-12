@@ -4,6 +4,7 @@ import { wedding } from "@/config/wedding";
 import { getSiteUrl } from "@/lib/site";
 import { SvgDefs } from "@/components/illustrations/SvgDefs";
 import { INTRO_STORAGE_KEY } from "@/lib/constants";
+import { LANG_STORAGE_KEY } from "@/i18n/translate";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -67,8 +68,9 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-// Runs before first paint: returning visitors (same tab session) skip the welcome screen without a flash.
-const introScript = `try{if(sessionStorage.getItem(${JSON.stringify(INTRO_STORAGE_KEY)})==="1")document.documentElement.dataset.intro="seen"}catch(e){}`;
+// Runs before first paint: skips the welcome screen for returning visitors (same tab session)
+// and applies the saved / ?lang= language, both without a flash.
+const headScript = `try{var d=document.documentElement;if(sessionStorage.getItem(${JSON.stringify(INTRO_STORAGE_KEY)})==="1")d.dataset.intro="seen";var p=new URLSearchParams(location.search).get("lang");if(p==="hi"||p==="en")localStorage.setItem(${JSON.stringify(LANG_STORAGE_KEY)},p);var l=localStorage.getItem(${JSON.stringify(LANG_STORAGE_KEY)});if(l==="hi"){d.dataset.lang="hi";d.lang="hi"}}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -78,7 +80,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       className={`${cormorant.variable} ${lato.variable} ${greatVibes.variable} ${tiro.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+        <script dangerouslySetInnerHTML={{ __html: headScript }} />
       </head>
       <body>
         <a

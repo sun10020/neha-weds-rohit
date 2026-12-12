@@ -6,6 +6,8 @@ import { wedding } from "@/config/wedding";
 import { getCountdown, getWeddingPhase, timezoneLabel, type WeddingPhase } from "@/lib/date-utils";
 import { cn } from "@/lib/utils";
 import { useOptionalExperience } from "@/components/providers/ExperienceProvider";
+import { useT } from "@/i18n/client";
+import { T } from "@/i18n/T";
 
 const UNITS = [
   { key: "days", label: "Days" },
@@ -21,6 +23,7 @@ function pad(n: number) {
 /** Live countdown to the wedding ceremony; becomes a celebration on the day. */
 export function Countdown({ className }: { className?: string }) {
   const experience = useOptionalExperience();
+  const t = useT();
   const [now, setNow] = useState<number | null>(null);
   const celebrated = useRef(false);
 
@@ -46,12 +49,12 @@ export function Countdown({ className }: { className?: string }) {
     return (
       <div className={cn("text-center", className)} role="status">
         <p className="font-script text-5xl text-gold-dark sm:text-6xl">
-          {phase === "today" ? "Today is the day!" : "Happily married"}
+          <T>{phase === "today" ? "Today is the day!" : "Happily married"}</T>
         </p>
         <p className="mt-2 font-serif text-xl italic text-ink">
-          {phase === "today"
-            ? `${wedding.bride.firstName} & ${wedding.groom.firstName} are getting married today 🎉`
-            : `Thank you for celebrating with us — ${wedding.bride.firstName} & ${wedding.groom.firstName}`}
+          <T vars={{ couple: `${wedding.bride.firstName} & ${wedding.groom.firstName}` }}>
+            {phase === "today" ? "{couple} are getting married today 🎉" : "Thank you for celebrating with us — {couple}"}
+          </T>
         </p>
       </div>
     );
@@ -59,7 +62,7 @@ export function Countdown({ className }: { className?: string }) {
 
   return (
     <div className={className}>
-      <div className="grid grid-cols-4 gap-2 sm:gap-4" role="timer" aria-live="off" aria-label="Time until the wedding">
+      <div className="grid grid-cols-4 gap-2 sm:gap-4" role="timer" aria-live="off" aria-label={t("Time until the wedding")}>
         {UNITS.map(({ key, label }) => {
           const value = parts ? (key === "days" ? String(parts.days) : pad(parts[key])) : "--";
           return (
@@ -82,14 +85,14 @@ export function Countdown({ className }: { className?: string }) {
                 </AnimatePresence>
               </span>
               <span className="mt-2 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-gold-dark sm:text-xs">
-                {label}
+                <T>{label}</T>
               </span>
             </div>
           );
         })}
       </div>
       <p className="mt-3 text-center text-xs tracking-wide text-ink-soft">
-        Counting down to the pheras · {timezoneLabel()}
+        <T>Counting down to the pheras</T> · {timezoneLabel()}
       </p>
     </div>
   );

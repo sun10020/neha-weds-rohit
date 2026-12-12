@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { wedding } from "@/config/wedding";
 import { FloralCorner } from "@/components/illustrations/FloralCorner";
+import { T } from "@/i18n/T";
 import { initials } from "@/lib/utils";
 
 export type EnvelopePhase = "closed" | "opening" | "revealed";
@@ -36,10 +37,10 @@ export function EnvelopeAnimation({ phase, onOpen }: EnvelopeAnimationProps) {
         style={{ zIndex: 2 }}
       >
         <span className="font-sans text-[0.6rem] font-bold uppercase tracking-[0.3em] text-gold-dark">
-          You are invited
+          <T>You are invited</T>
         </span>
         <span className="mt-1 font-script text-[1.65rem] leading-tight text-ink-dark">
-          {wedding.bride.firstName} &amp; {wedding.groom.firstName}
+          <T>{wedding.bride.firstName}</T> &amp; <T>{wedding.groom.firstName}</T>
         </span>
         <span className="mt-1 font-serif text-sm italic text-ink-soft">{wedding.hashtag}</span>
       </motion.div>

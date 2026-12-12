@@ -149,6 +149,21 @@ export interface WeddingConfig {
   guestbook: {
     sampleWishes: SampleWish[];
   };
+  rsvp: {
+    enabled: boolean;
+    /** ISO date-time after which the form closes. */
+    deadline: string;
+    maxGuests: number;
+    dietaryOptions: string[];
+  };
+  liveStream: {
+    /** Leave empty to hide. YouTube/Zoom/Meet link. */
+    url: string;
+    label: string;
+    /** The "Watch live" button is visible only between these instants (ISO). */
+    showFrom: string;
+    showUntil: string;
+  };
   music: {
     src: string;
     title: string;

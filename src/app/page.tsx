@@ -1,4 +1,5 @@
 import { AmbientPetals } from "@/components/animations/AmbientPetals";
+import { ScrollHint } from "@/components/animations/ScrollHint";
 import { WelcomeScreen } from "@/components/intro/WelcomeScreen";
 import { BackToTop, MusicToggle } from "@/components/layout/FloatingControls";
 import { Footer } from "@/components/layout/Footer";
@@ -9,6 +10,7 @@ import { GallerySection } from "@/components/sections/GallerySection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { InvitationCard } from "@/components/sections/InvitationCard";
 import { OurStory } from "@/components/sections/OurStory";
+import { RsvpSection } from "@/components/sections/RsvpSection";
 import { ShareMemoriesCta } from "@/components/sections/ShareMemoriesCta";
 import { VenueSection } from "@/components/sections/VenueSection";
 import { WhatsAppSection } from "@/components/sections/WhatsAppSection";
@@ -25,6 +27,7 @@ export default function HomePage() {
         <EventSection />
         <GallerySection />
         <InvitationCard />
+        <RsvpSection />
         <WhatsAppSection />
         <WishesSection />
         <ShareMemoriesCta />
@@ -32,6 +35,7 @@ export default function HomePage() {
       </main>
       <Footer />
       <AmbientPetals />
+      <ScrollHint />
       <MusicToggle />
       <BackToTop />
     </ExperienceProvider>

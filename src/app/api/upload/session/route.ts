@@ -53,7 +53,7 @@ function uploadTimestamp(): string {
  */
 export async function POST(req: NextRequest) {
   const { uploads } = wedding;
-  const blocked = guard(req, "session", uploads.sessionsPerWindow, uploads.windowMinutes * 60_000);
+  const blocked = await guard(req, "session", uploads.sessionsPerWindow, uploads.windowMinutes * 60_000);
   if (blocked) return blocked;
 
   const { config: drive } = getDriveEnv();
@@ -64,7 +64,7 @@ export async function POST(req: NextRequest) {
   const { guestName, guestPhone, event, accessCode, file } = body.data;
 
   if (!verifyAccessCode(accessCode)) {
-    const attempts = rateLimit(`access-code:${getClientIp(req)}`, 10, 15 * 60_000);
+    const attempts = await rateLimit(`access-code:${getClientIp(req)}`, 10, 15 * 60_000);
     if (!attempts.ok) return jsonError(429, "Too many incorrect codes. Please wait and try again.", "rate_limited", attempts.retryAfterSeconds);
     return jsonError(401, "That access code isn't right. Please check your invitation.", "invalid_access_code");
   }

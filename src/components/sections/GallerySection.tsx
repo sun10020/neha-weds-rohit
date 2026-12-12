@@ -4,6 +4,7 @@ import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { FloralCorner } from "@/components/illustrations/FloralCorner";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GalleryClient } from "./GalleryClient";
+import { T } from "@/i18n/T";
 
 function VideoBlock() {
   const video = wedding.gallery.video;
@@ -38,18 +39,18 @@ function VideoBlock() {
               <FloralCorner corner="top-left" className="absolute -left-4 -top-4 w-28 sm:w-40" />
               <FloralCorner corner="bottom-right" className="absolute -bottom-4 -right-4 w-28 sm:w-40" />
               <PlayCircle className="size-16 text-gold sm:size-20" strokeWidth={1.2} aria-hidden />
-              <p className="mt-4 font-serif text-3xl text-ink-dark sm:text-4xl">{video.title}</p>
-              <p className="mt-2 max-w-md font-serif text-lg italic text-ink-soft">{video.description}</p>
+              <p className="mt-4 font-serif text-3xl text-ink-dark sm:text-4xl"><T>{video.title}</T></p>
+              <p className="mt-2 max-w-md font-serif text-lg italic text-ink-soft"><T>{video.description}</T></p>
               <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-ivory/80 px-3 py-1 text-xs font-bold uppercase tracking-wider text-ink-soft">
-                <Film className="size-3.5" aria-hidden /> Video placeholder
+                <Film className="size-3.5" aria-hidden /> <T>Video placeholder</T>
               </span>
             </div>
           )}
         </div>
         {video.kind !== "none" && (
           <div className="px-3 pb-2 pt-4 text-center">
-            <p className="font-serif text-2xl text-ink-dark">{video.title}</p>
-            <p className="font-serif text-lg italic text-ink-soft">{video.description}</p>
+            <p className="font-serif text-2xl text-ink-dark"><T>{video.title}</T></p>
+            <p className="font-serif text-lg italic text-ink-soft"><T>{video.description}</T></p>
           </div>
         )}
       </div>

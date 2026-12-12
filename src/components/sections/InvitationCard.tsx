@@ -7,6 +7,7 @@ import { DotRule, OrnamentDivider } from "@/components/illustrations/OrnamentDiv
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PrintInvitationButton } from "./PrintInvitationButton";
 import { ShareInvitation } from "./ShareInvitation";
+import { T } from "@/i18n/T";
 
 /** Printable formal invitation, styled like a physical card. */
 export function InvitationCard() {
@@ -44,46 +45,46 @@ export function InvitationCard() {
                   </p>
 
                   <p className="mx-auto mt-5 max-w-xs font-serif text-lg leading-snug text-ink">
-                    <span className="block font-semibold text-ink-dark">{invitation.brideFamily}</span>
+                    <span className="block font-semibold text-ink-dark"><T>{invitation.brideFamily}</T></span>
                     <span className="block text-sm italic">&amp;</span>
-                    <span className="block font-semibold text-ink-dark">{invitation.groomFamily}</span>
+                    <span className="block font-semibold text-ink-dark"><T>{invitation.groomFamily}</T></span>
                   </p>
                   <p className="mx-auto mt-3 max-w-sm font-serif text-lg italic leading-snug text-ink-soft">
-                    {invitation.request}
+                    <T>{invitation.request}</T>
                   </p>
 
                   <h3 className="mt-5 font-script text-[3.2rem] font-normal leading-none text-ink-dark sm:text-6xl">
-                    {bride.firstName}
+                    <T>{bride.firstName}</T>
                   </h3>
-                  <p className="font-serif text-sm italic text-ink-soft">{bride.parentsLine}</p>
-                  <p className="gold-text my-1 font-script text-4xl">with</p>
+                  <p className="font-serif text-sm italic text-ink-soft"><T>{bride.parentsLine}</T></p>
+                  <p className="gold-text my-1 font-script text-4xl"><T>with</T></p>
                   <h3 className="font-script text-[3.2rem] font-normal leading-none text-ink-dark sm:text-6xl">
-                    {groom.firstName}
+                    <T>{groom.firstName}</T>
                   </h3>
-                  <p className="font-serif text-sm italic text-ink-soft">{groom.parentsLine}</p>
+                  <p className="font-serif text-sm italic text-ink-soft"><T>{groom.parentsLine}</T></p>
 
                   <OrnamentDivider className="mt-6 w-48" />
 
                   <p className="mt-4 font-serif text-xl font-semibold uppercase tracking-[0.12em] text-ink-dark sm:text-2xl">
-                    {formatLongDate(when)}
+                    <T hi={formatLongDate(when, "hi")}>{formatLongDate(when)}</T>
                   </p>
-                  <p className="font-serif text-lg italic text-ink">Auspicious muhurat at {formatTime(when)}</p>
+                  <p className="font-serif text-lg italic text-ink"><T vars={{ time: formatTime(when) }} hi={`??? ???????: ${formatTime(when, "hi")}`}>{"Auspicious muhurat at {time}"}</T></p>
 
-                  <p className="mt-4 font-serif text-lg font-semibold text-ink-dark">{venue.name}</p>
+                  <p className="mt-4 font-serif text-lg font-semibold text-ink-dark"><T>{venue.name}</T></p>
                   <p className="font-serif text-base text-ink-soft">
-                    {venue.addressLines.join(", ")}
+                    <T>{venue.addressLines.join(", ")}</T>
                     <br />
-                    {venue.city}
+                    <T>{venue.city}</T>
                   </p>
 
                   <DotRule className="mt-6" />
-                  <p className="mt-4 font-serif text-base italic text-ink">{invitation.closing}</p>
+                  <p className="mt-4 font-serif text-base italic text-ink"><T>{invitation.closing}</T></p>
                   <p className="mt-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-gold-dark">
-                    {invitation.rsvpNote}
+                    <T>{invitation.rsvpNote}</T>
                   </p>
                   <p className="mt-4 font-serif text-base text-ink-soft">
-                    With best compliments from
-                    <span className="block font-semibold text-ink-dark">{invitation.hosts.join(" & ")}</span>
+                    <T>With best compliments from</T>
+                    <span className="block font-semibold text-ink-dark"><T>{invitation.hosts.join(" & ")}</T></span>
                   </p>
                 </div>
               </div>

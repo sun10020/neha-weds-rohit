@@ -14,9 +14,8 @@ export function EventSection() {
           id="events-title"
           eyebrow="Wedding celebrations"
           title="Join Us in Celebrating"
-          subtitle={
-            first && last ? `${formatDate(first.start)} – ${formatDate(last.start)}` : "Our wedding celebrations"
-          }
+          subtitle={first && last ? `${formatDate(first.start)} – ${formatDate(last.start)}` : "Our wedding celebrations"}
+          subtitleHi={first && last ? `${formatDate(first.start, "hi")} – ${formatDate(last.start, "hi")}` : undefined}
         />
         <ul className="flex flex-wrap justify-center gap-8">
           {wedding.events.map((event, i) => (

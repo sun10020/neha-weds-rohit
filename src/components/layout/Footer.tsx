@@ -9,12 +9,14 @@ import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { ShareInvitation } from "@/components/sections/ShareInvitation";
+import { T } from "@/i18n/T";
 
 const LINKS = [
   { href: "/#story", label: "Our Story" },
   { href: "/#events", label: "Celebrations" },
   { href: "/#gallery", label: "Gallery" },
   { href: "/#invitation", label: "Invitation" },
+  { href: "/#rsvp", label: "RSVP" },
   { href: "/#whatsapp-wishes", label: "Send Wishes" },
   { href: "/#venue", label: "Venue" },
   { href: "/share-memories", label: "Share Memories" },
@@ -32,22 +34,23 @@ export function Footer() {
           <svg viewBox="-40 -70 80 80" className="mx-auto h-16 w-20" aria-hidden="true">
             <Lotus x={0} y={0} />
           </svg>
-          <h2 className="mt-4 font-script text-6xl text-ink-dark sm:text-7xl">{wedding.closing.title}</h2>
+          <h2 className="mt-4 font-script text-6xl text-ink-dark sm:text-7xl"><T>{wedding.closing.title}</T></h2>
           <OrnamentDivider className="mt-4" />
           <p className="mx-auto mt-6 max-w-2xl font-serif text-xl italic leading-relaxed text-ink sm:text-2xl">
-            {wedding.closing.message}
+            <T>{wedding.closing.message}</T>
           </p>
-          <p className="mt-6 font-script text-4xl text-gold-dark">{wedding.closing.signature}</p>
+          <p className="mt-6 font-script text-4xl text-gold-dark"><T>{wedding.closing.signature}</T></p>
           <p className="eyebrow mt-4">
-            {formatDate(wedding.weddingDate)} · {wedding.venue.city.split(",")[0]} · {wedding.hashtag}
+            <T hi={formatDate(wedding.weddingDate, "hi")}>{formatDate(wedding.weddingDate)}</T> · <T>{wedding.venue.city.split(",")[0]!}</T> ·{" "}
+            {wedding.hashtag}
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <ButtonLink href="/#whatsapp-wishes" variant="whatsapp" icon={<WhatsAppIcon className="size-5" />}>
-              Send Wishes on WhatsApp
+              <T>Send Wishes on WhatsApp</T>
             </ButtonLink>
             <ButtonLink href="/share-memories" variant="outline" icon={<Camera className="size-4" aria-hidden />}>
-              Share Memories
+              <T>Share Memories</T>
             </ButtonLink>
           </div>
           <ShareInvitation compact className="mt-3" />
@@ -58,14 +61,14 @@ export function Footer() {
             {LINKS.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="inline-block py-1.5 transition hover:text-gold-dark">
-                  {l.label}
+                  <T>{l.label}</T>
                 </Link>
               </li>
             ))}
           </ul>
           <p className="mt-6 flex items-center justify-center gap-1.5 text-sm text-ink-soft">
-            Made with <Heart className="size-4 fill-rose text-rose" aria-label="love" /> for {wedding.bride.firstName} &amp;{" "}
-            {wedding.groom.firstName}
+            <Heart className="size-4 fill-rose text-rose" aria-hidden />
+            <T vars={{ couple: `${wedding.bride.firstName} & ${wedding.groom.firstName}` }}>{"Made with love for {couple}"}</T>
           </p>
         </nav>
       </div>

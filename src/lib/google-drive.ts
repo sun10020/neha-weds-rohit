@@ -1,6 +1,14 @@
 import "server-only";
 import { createSign } from "node:crypto";
-import type { AdminFailureRecord, AdminUploadRecord, MediaKind, UploadEventId } from "@/types/upload";
+import type {
+  AdminFailureRecord,
+  AdminUploadRecord,
+  MediaKind,
+  RsvpInput,
+  RsvpRecord,
+  UploadEventId,
+  WishRecord,
+} from "@/types/upload";
 import { wedding } from "@/config/wedding";
 import type { DriveAuth, DriveEnv } from "./env";
 import { eventFolder, UPLOAD_EVENT_IDS } from "./upload-validation";
@@ -285,12 +293,13 @@ interface ListedFile {
   size?: string;
   createdTime: string;
   webViewLink?: string;
+  description?: string;
   appProperties?: Record<string, string>;
 }
 
 async function listByAppProperty(env: DriveEnv, key: string, maxPages = 10): Promise<ListedFile[]> {
   const q = `appProperties has { key='${key}' and value='1' } and trashed = false`;
-  const fields = "nextPageToken, files(id,name,mimeType,size,createdTime,webViewLink,appProperties)";
+  const fields = "nextPageToken, files(id,name,mimeType,size,createdTime,webViewLink,description,appProperties)";
   const files: ListedFile[] = [];
   let pageToken: string | undefined;
   for (let page = 0; page < maxPages; page++) {
@@ -353,23 +362,37 @@ export async function recordFailure(
 ): Promise<void> {
   const logsFolder = await findOrCreateFolder(env, LOGS_FOLDER, env.rootFolderId);
   const reportedAt = new Date().toISOString();
-  const metadata = {
+  await createRecordFile(env, logsFolder, {
     name: `failure-${reportedAt.replace(/[:.]/g, "-")}.json`,
-    parents: [logsFolder],
-    mimeType: "application/json",
-    appProperties: clampAppProperties({
+    appProperties: {
       weddingUploadFailure: "1",
       guestName: report.guestName,
       event: report.event,
       fileName: report.fileName,
       error: report.error,
       reportedAt,
-    }),
+    },
+    content: { ...report, reportedAt, wedding: wedding.hashtag },
+  });
+}
+
+/** Creates a small JSON file with searchable appProperties (multipart upload). */
+async function createRecordFile(
+  env: DriveEnv,
+  folderId: string,
+  record: { name: string; appProperties: Record<string, string | undefined>; description?: string; content: unknown },
+): Promise<string> {
+  const metadata = {
+    name: record.name,
+    parents: [folderId],
+    mimeType: "application/json",
+    description: record.description,
+    appProperties: clampAppProperties(record.appProperties),
   };
-  const boundary = `wedding-${Date.now().toString(36)}`;
+  const boundary = `wedding-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
   const body =
     `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n` +
-    `--${boundary}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify({ ...report, reportedAt, wedding: wedding.hashtag }, null, 2)}\r\n` +
+    `--${boundary}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(record.content, null, 2)}\r\n` +
     `--${boundary}--`;
   const res = await driveFetch(env, `/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true&fields=id`, {
     method: "POST",
@@ -377,4 +400,113 @@ export async function recordFailure(
     body,
   });
   if (!res.ok) throw await toError(res);
+  return ((await res.json()) as { id: string }).id;
+}
+
+async function updateAppProperties(env: DriveEnv, fileId: string, props: Record<string, string | null>): Promise<void> {
+  const res = await driveFetch(env, `/drive/v3/files/${encodeURIComponent(fileId)}?supportsAllDrives=true&fields=id`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json; charset=UTF-8" },
+    body: JSON.stringify({ appProperties: props }),
+  });
+  if (!res.ok) throw await toError(res);
+}
+
+// ───────────────────────── Folder links (admin) ─────────────────────────
+
+export function driveFolderUrl(folderId: string): string {
+  return `https://drive.google.com/drive/folders/${folderId}`;
+}
+
+export async function getEventFolderLinks(
+  env: DriveEnv,
+): Promise<Array<{ event: UploadEventId; photos: string; videos: string }>> {
+  const links = [];
+  for (const event of UPLOAD_EVENT_IDS) {
+    const [photos, videos] = await Promise.all([resolveUploadFolder(env, event, "photo"), resolveUploadFolder(env, event, "video")]);
+    links.push({ event, photos: driveFolderUrl(photos), videos: driveFolderUrl(videos) });
+  }
+  return links;
+}
+
+// ───────────────────────── RSVPs ─────────────────────────
+
+export async function saveRsvp(env: DriveEnv, rsvp: RsvpInput): Promise<string> {
+  const folder = await findOrCreateFolder(env, "_RSVPs", env.rootFolderId);
+  const submittedAt = new Date().toISOString();
+  return createRecordFile(env, folder, {
+    name: `rsvp-${submittedAt.replace(/[:.]/g, "-")}-${rsvp.name.replace(/[^\p{L}\p{N}]+/gu, "-").slice(0, 30)}.json`,
+    description: rsvp.message,
+    appProperties: {
+      weddingRsvp: "1",
+      name: rsvp.name,
+      phone: rsvp.phone,
+      attending: rsvp.attending,
+      guests: String(rsvp.guests),
+      events: rsvp.events.join(","),
+      dietary: rsvp.dietary,
+      submittedAt,
+    },
+    content: { ...rsvp, submittedAt },
+  });
+}
+
+export async function listRsvps(env: DriveEnv): Promise<RsvpRecord[]> {
+  const files = await listByAppProperty(env, "weddingRsvp", 5);
+  return files
+    .map((f) => {
+      const p = f.appProperties ?? {};
+      const attending = (["yes", "no", "maybe"] as const).find((a) => a === p.attending) ?? "maybe";
+      return {
+        id: f.id,
+        name: p.name ?? "Guest",
+        phone: p.phone,
+        attending,
+        guests: Number(p.guests ?? 1) || 1,
+        events: (p.events ?? "").split(",").filter(Boolean),
+        dietary: p.dietary,
+        message: f.description,
+        submittedAt: p.submittedAt ?? f.createdTime,
+      } satisfies RsvpRecord;
+    })
+    .sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
+}
+
+// ───────────────────────── Guestbook ─────────────────────────
+
+export async function saveWish(env: DriveEnv, wish: { name: string; relationship?: string; message: string }): Promise<WishRecord> {
+  const folder = await findOrCreateFolder(env, "_Guestbook", env.rootFolderId);
+  const createdAt = new Date().toISOString();
+  const id = await createRecordFile(env, folder, {
+    name: `wish-${createdAt.replace(/[:.]/g, "-")}.json`,
+    // The message lives in the description (appProperties are limited to 124 bytes).
+    description: wish.message,
+    appProperties: { weddingWish: "1", name: wish.name, relationship: wish.relationship, createdAt },
+    content: { ...wish, createdAt },
+  });
+  return { id, ...wish, createdAt };
+}
+
+export async function listWishes(env: DriveEnv): Promise<WishRecord[]> {
+  const files = await listByAppProperty(env, "weddingWish", 3);
+  return files
+    .map((f) => {
+      const p = f.appProperties ?? {};
+      return {
+        id: f.id,
+        name: p.name ?? "Guest",
+        relationship: p.relationship,
+        message: f.description ?? "",
+        createdAt: p.createdAt ?? f.createdTime,
+        hidden: p.hidden === "1",
+      } satisfies WishRecord;
+    })
+    .filter((w) => w.message)
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+export async function setWishHidden(env: DriveEnv, fileId: string, hidden: boolean): Promise<void> {
+  const file = await getFile(env, fileId);
+  if (!file || file.appProperties?.weddingWish !== "1") throw new DriveApiError("Wish not found", 404, "notFound");
+  await updateAppProperties(env, fileId, { hidden: hidden ? "1" : null });
 }

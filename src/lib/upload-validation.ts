@@ -97,7 +97,7 @@ export function checkFile(input: { name: string; type: string; size: number }): 
 
 /** Browser can render a preview thumbnail for this file. */
 export function canPreviewImage(mime: string): boolean {
-  return ["image/jpeg", "image/png", "image/webp"].includes(mime);
+  return ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"].includes(mime);
 }
 
 /**

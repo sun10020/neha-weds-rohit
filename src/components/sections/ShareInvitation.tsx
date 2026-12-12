@@ -5,7 +5,9 @@ import { useState, useSyncExternalStore } from "react";
 import { wedding } from "@/config/wedding";
 import { getShareableUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { invitationShareText, openExternal, whatsAppShareUrl } from "@/lib/whatsapp";
+import { openExternal, whatsAppShareUrl } from "@/lib/whatsapp";
+import { useT } from "@/i18n/client";
+import { T } from "@/i18n/T";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
@@ -23,16 +25,17 @@ const serverSnapshot = () => false;
 export function ShareInvitation({ className, tone = "default", compact = false }: ShareInvitationProps) {
   const canNativeShare = useSyncExternalStore(noopSubscribe, canShareSnapshot, serverSnapshot);
   const [copied, setCopied] = useState(false);
+  const t = useT();
 
   const shareWhatsApp = () => {
-    openExternal(whatsAppShareUrl(invitationShareText(getShareableUrl())));
+    openExternal(whatsAppShareUrl(`${t(wedding.whatsapp.shareMessage)}\n${getShareableUrl()}`));
   };
 
   const shareNative = async () => {
     try {
       await navigator.share({
         title: wedding.seo.title,
-        text: wedding.whatsapp.shareMessage,
+        text: t(wedding.whatsapp.shareMessage),
         url: getShareableUrl(),
       });
     } catch {
@@ -45,7 +48,7 @@ export function ShareInvitation({ className, tone = "default", compact = false }
     try {
       await navigator.clipboard.writeText(url);
     } catch {
-      window.prompt("Copy this link:", url);
+      window.prompt(t("Copy this link:"), url);
     }
     setCopied(true);
     window.setTimeout(() => setCopied(false), 2200);
@@ -54,11 +57,11 @@ export function ShareInvitation({ className, tone = "default", compact = false }
   return (
     <div className={cn("flex flex-wrap items-center justify-center gap-3", className)}>
       <Button variant="whatsapp" onClick={shareWhatsApp} icon={<WhatsAppIcon className="size-5" />}>
-        Share Wedding Invitation
+        <T>Share Wedding Invitation</T>
       </Button>
       {!compact && canNativeShare && (
         <Button variant={tone === "light" ? "light" : "outline"} onClick={shareNative} icon={<Share2 className="size-4" aria-hidden />}>
-          More options
+          <T>More options</T>
         </Button>
       )}
       {!compact && (
@@ -68,7 +71,7 @@ export function ShareInvitation({ className, tone = "default", compact = false }
           icon={copied ? <Check className="size-4" aria-hidden /> : <Link2 className="size-4" aria-hidden />}
           aria-live="polite"
         >
-          {copied ? "Link copied" : "Copy link"}
+          <T>{copied ? "Link copied" : "Copy link"}</T>
         </Button>
       )}
     </div>

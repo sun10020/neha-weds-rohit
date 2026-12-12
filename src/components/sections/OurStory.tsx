@@ -2,6 +2,7 @@ import { Camera, Coffee, Gem, Heart, Home, Plane, Sparkles, Star, type LucideIco
 import { wedding } from "@/config/wedding";
 import type { Person, StoryMilestone } from "@/types/wedding";
 import { cn } from "@/lib/utils";
+import { T } from "@/i18n/T";
 import { Leaf, Rose } from "@/components/illustrations/botanicals";
 import { FloralCorner } from "@/components/illustrations/FloralCorner";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
@@ -28,12 +29,12 @@ function PersonCard({ person, role, delay }: { person: Person; role: string; del
         className="mx-auto aspect-[4/5] w-44 rounded-[50%] border-4 border-ivory shadow-[var(--shadow-soft)] sm:w-52"
         showBadge={false}
       />
-      <p className="eyebrow mt-6">{role}</p>
-      <h3 className="mt-2 text-4xl font-medium">{person.fullName}</h3>
-      <p className="mt-1 font-serif text-lg italic text-gold-dark">{person.parentsLine}</p>
-      <p className="mt-4 text-[0.98rem] leading-relaxed text-ink">{person.bio}</p>
+      <p className="eyebrow mt-6"><T>{role}</T></p>
+      <h3 className="mt-2 text-4xl font-medium"><T>{person.fullName}</T></h3>
+      <p className="mt-1 font-serif text-lg italic text-gold-dark"><T>{person.parentsLine}</T></p>
+      <p className="mt-4 text-[0.98rem] leading-relaxed text-ink"><T>{person.bio}</T></p>
       {person.photo.placeholder && (
-        <p className="mt-3 text-xs uppercase tracking-wider text-ink-soft/80">Portrait placeholder</p>
+        <p className="mt-3 text-xs uppercase tracking-wider text-ink-soft/80"><T>Portrait placeholder</T></p>
       )}
     </ScrollReveal>
   );
@@ -89,9 +90,9 @@ export function OurStory() {
                       <Leaf x={40} y={66} rotate={-80} length={34} />
                       <Rose x={30} y={62} scale={0.6} variant="blush" />
                     </svg>
-                    <p className="eyebrow tracking-[0.2em]">{m.dateLabel}</p>
-                    <h3 className="mt-2 text-3xl font-medium">{m.title}</h3>
-                    <p className="relative mt-3 leading-relaxed text-ink">{m.description}</p>
+                    <p className="eyebrow tracking-[0.2em]"><T>{m.dateLabel}</T></p>
+                    <h3 className="mt-2 text-3xl font-medium"><T>{m.title}</T></h3>
+                    <p className="relative mt-3 leading-relaxed text-ink"><T>{m.description}</T></p>
                   </article>
                 </ScrollReveal>
               </li>

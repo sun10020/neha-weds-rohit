@@ -1,6 +1,7 @@
 import { CalendarHeart, ChevronDown, MapPin } from "lucide-react";
 import { wedding } from "@/config/wedding";
 import { formatLongDate } from "@/lib/date-utils";
+import { T } from "@/i18n/T";
 import { FloralCorner } from "@/components/illustrations/FloralCorner";
 import { Mandala } from "@/components/illustrations/Mandala";
 import { OrnamentDivider } from "@/components/illustrations/OrnamentDivider";
@@ -9,6 +10,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { Countdown } from "./Countdown";
+import { LiveStreamButton } from "./LiveStreamButton";
 
 export function HeroSection() {
   const { bride, groom, hero, venue } = wedding;
@@ -21,22 +23,30 @@ export function HeroSection() {
       <div className="container-narrow grid items-center gap-12 px-5 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div className="text-center lg:text-left">
           <ScrollReveal>
-            <p className="eyebrow">{hero.announcement}</p>
+            <p className="eyebrow">
+              <T>{hero.announcement}</T>
+            </p>
             <h1 id="hero-title" className="mt-5 font-serif font-medium">
-              <span className="block text-[3.6rem] leading-[0.95] sm:text-8xl xl:text-[7.5rem]">{bride.firstName}</span>
+              <span className="block text-[3.6rem] leading-[0.95] sm:text-8xl xl:text-[7.5rem]">
+                <T>{bride.firstName}</T>
+              </span>
               <span className="my-1 block font-script text-5xl text-gold-dark sm:text-6xl">&amp;</span>
-              <span className="block text-[3.6rem] leading-[0.95] sm:text-8xl xl:text-[7.5rem]">{groom.firstName}</span>
+              <span className="block text-[3.6rem] leading-[0.95] sm:text-8xl xl:text-[7.5rem]">
+                <T>{groom.firstName}</T>
+              </span>
             </h1>
             <OrnamentDivider className="mt-6 lg:mx-0" />
-            <p className="mt-5 font-serif text-xl italic text-ink-soft sm:text-2xl">{hero.subline}</p>
+            <p className="mt-5 font-serif text-xl italic text-ink-soft sm:text-2xl">
+              <T>{hero.subline}</T>
+            </p>
             <div className="mt-6 flex flex-col items-center gap-2 text-ink sm:flex-row sm:justify-center sm:gap-6 lg:justify-start">
               <span className="inline-flex items-center gap-2 font-semibold">
                 <CalendarHeart className="size-5 text-gold" aria-hidden />
-                {formatLongDate(wedding.weddingDate)}
+                <T hi={formatLongDate(wedding.weddingDate, "hi")}>{formatLongDate(wedding.weddingDate)}</T>
               </span>
               <span className="inline-flex items-center gap-2 font-semibold">
                 <MapPin className="size-5 text-gold" aria-hidden />
-                {venue.city.split(",")[0]}
+                <T>{venue.city.split(",")[0]!}</T>
               </span>
             </div>
           </ScrollReveal>
@@ -46,11 +56,12 @@ export function HeroSection() {
           </ScrollReveal>
 
           <ScrollReveal delay={0.25} className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
+            <LiveStreamButton />
             <ButtonLink href="#events" variant="primary" size="lg">
-              View Celebrations
+              <T>View Celebrations</T>
             </ButtonLink>
             <ButtonLink href="#whatsapp-wishes" variant="whatsapp" size="lg" icon={<WhatsAppIcon className="size-5" />}>
-              Send Wishes on WhatsApp
+              <T>Send Wishes on WhatsApp</T>
             </ButtonLink>
           </ScrollReveal>
         </div>
@@ -74,7 +85,7 @@ export function HeroSection() {
         className="mx-auto mt-14 flex w-fit flex-col items-center gap-1 text-xs font-bold uppercase tracking-[0.3em] text-gold-dark"
         aria-label="Scroll to our story"
       >
-        Scroll
+        <T>Scroll</T>
         <ChevronDown className="size-6 animate-bounce" aria-hidden />
       </a>
     </section>

@@ -112,17 +112,30 @@ test.describe("Homepage sections", () => {
     expect(url.searchParams.get("text")).toContain("http://localhost:3100");
   });
 
-  test("guestbook saves wishes (demo storage) and keeps them after reload", async ({ page }) => {
+  test("guestbook saves wishes permanently and shows them after reload", async ({ page }, testInfo) => {
+    const message = `Wishing you both endless happiness! (${testInfo.project.name})`;
     const wishes = page.locator("#wishes");
     await wishes.scrollIntoViewIfNeeded();
-    await expect(wishes.getByText(/demo guestbook/i)).toBeVisible();
+    await expect(wishes.getByTestId("guestbook-mode")).toContainText(/shared with the couple/i);
     await wishes.getByLabel(/your name/i).fill("Rahul Verma");
-    await wishes.getByLabel(/your message/i).fill("Wishing you both endless happiness!");
+    await wishes.getByLabel(/your message/i).fill(message);
     await wishes.getByRole("button", { name: /leave your wish/i }).click();
     await expect(wishes.getByText("Thank you, Rahul!")).toBeVisible();
-    await expect(wishes.getByRole("list", { name: "Guest wishes" })).toContainText("Wishing you both endless happiness!");
+    await expect(wishes.getByRole("list", { name: "Guest wishes" })).toContainText(message);
+    // Stored on the server (mock Drive), so a fresh page load shows it too.
     await page.reload();
-    await expect(page.locator("#wishes").getByRole("list", { name: "Guest wishes" })).toContainText("Wishing you both endless happiness!");
+    await expect(page.locator("#wishes").getByRole("list", { name: "Guest wishes" })).toContainText(message, { timeout: 15_000 });
+  });
+
+  test("RSVP is saved and pre-filled from a personalised invite link", async ({ page }) => {
+    await page.goto("/?guest=Kapoor%20Family");
+    const rsvp = page.getByTestId("rsvp-form");
+    await rsvp.scrollIntoViewIfNeeded();
+    await expect(rsvp.getByLabel(/your name/i)).toHaveValue("Kapoor Family");
+    await rsvp.getByText("Joyfully accepts").click();
+    await rsvp.getByLabel(/number of guests/i).selectOption("3");
+    await rsvp.getByRole("button", { name: "Send RSVP" }).click();
+    await expect(page.getByTestId("rsvp-success")).toBeVisible({ timeout: 15_000 });
   });
 
   test("print mode isolates the formal invitation card", async ({ page }) => {

@@ -94,3 +94,29 @@ export interface AdminFailureRecord {
   error: string;
   reportedAt: string;
 }
+
+export type RsvpAttendance = "yes" | "no" | "maybe";
+
+export interface RsvpInput {
+  name: string;
+  phone?: string;
+  attending: RsvpAttendance;
+  guests: number;
+  events: string[];
+  dietary?: string;
+  message?: string;
+}
+
+export interface RsvpRecord extends RsvpInput {
+  id: string;
+  submittedAt: string;
+}
+
+export interface WishRecord {
+  id: string;
+  name: string;
+  relationship?: string;
+  message: string;
+  createdAt: string;
+  hidden?: boolean;
+}

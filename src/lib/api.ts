@@ -17,9 +17,9 @@ export function jsonError(status: number, error: string, code?: string, retryAft
 }
 
 /** Common guard: origin check + per-IP rate limit. Returns an error response or null. */
-export function guard(req: NextRequest, bucket: string, limit: number, windowMs: number): NextResponse<ApiErrorBody> | null {
+export async function guard(req: NextRequest, bucket: string, limit: number, windowMs: number): Promise<NextResponse<ApiErrorBody> | null> {
   if (!isAllowedOrigin(req)) return jsonError(403, "Request origin not allowed.", "bad_origin");
-  const rl = rateLimit(`${bucket}:${getClientIp(req)}`, limit, windowMs);
+  const rl = await rateLimit(`${bucket}:${getClientIp(req)}`, limit, windowMs);
   if (!rl.ok) {
     return jsonError(429, "Too many requests — please wait a moment and try again.", "rate_limited", rl.retryAfterSeconds);
   }

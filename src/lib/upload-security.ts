@@ -45,10 +45,10 @@ let lastSweep = Date.now();
 
 /**
  * Sliding-window in-memory rate limiter. On serverless platforms each
- * instance keeps its own window, so this is best-effort protection — see
- * README for upgrading to a shared store (e.g. Upstash Redis).
+ * instance keeps its own window, so this is best-effort protection; set
+ * UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN for a shared limit.
  */
-export function rateLimit(key: string, limit: number, windowMs: number): { ok: boolean; retryAfterSeconds: number } {
+function memoryRateLimit(key: string, limit: number, windowMs: number): { ok: boolean; retryAfterSeconds: number } {
   const now = Date.now();
   if (now - lastSweep > 60_000) {
     for (const [k, hits] of buckets) if (!hits.length || now - hits[hits.length - 1]! > 3_600_000) buckets.delete(k);
@@ -62,6 +62,45 @@ export function rateLimit(key: string, limit: number, windowMs: number): { ok: b
   hits.push(now);
   buckets.set(key, hits);
   return { ok: true, retryAfterSeconds: 0 };
+}
+
+/** Fixed-window limit shared across all instances via Upstash Redis REST. */
+async function upstashRateLimit(
+  url: string,
+  token: string,
+  key: string,
+  limit: number,
+  windowMs: number,
+): Promise<{ ok: boolean; retryAfterSeconds: number }> {
+  const redisKey = `wedding-rl:${key}`;
+  const res = await fetch(`${url.replace(/\/+$/, "")}/pipeline`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify([
+      ["INCR", redisKey],
+      ["PEXPIRE", redisKey, String(windowMs), "NX"],
+      ["PTTL", redisKey],
+    ]),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`Upstash ${res.status}`);
+  const [count, , ttl] = (await res.json()) as Array<{ result: number }>;
+  const used = Number(count?.result ?? 0);
+  const ttlMs = Math.max(0, Number(ttl?.result ?? windowMs));
+  return used > limit ? { ok: false, retryAfterSeconds: Math.max(1, Math.ceil(ttlMs / 1000)) } : { ok: true, retryAfterSeconds: 0 };
+}
+
+export async function rateLimit(key: string, limit: number, windowMs: number): Promise<{ ok: boolean; retryAfterSeconds: number }> {
+  const url = process.env.UPSTASH_REDIS_REST_URL?.trim();
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  if (url && token) {
+    try {
+      return await upstashRateLimit(url, token, key, limit, windowMs);
+    } catch (err) {
+      console.error("[rate-limit] Upstash unavailable, using in-memory limit", err instanceof Error ? err.message : err);
+    }
+  }
+  return memoryRateLimit(key, limit, windowMs);
 }
 
 // ───────────────────────── Secrets & comparisons ─────────────────────────

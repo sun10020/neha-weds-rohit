@@ -3,12 +3,21 @@ import { cookies } from "next/headers";
 import { connection } from "next/server";
 import Link from "next/link";
 import { Suspense } from "react";
-import type { AdminFailureRecord, AdminUploadRecord } from "@/types/upload";
+import type { AdminFailureRecord, AdminUploadRecord, RsvpRecord, WishRecord } from "@/types/upload";
 import { getAdminPassword, getAppSecret, getDriveEnv } from "@/lib/env";
-import { DriveApiError, listFailures, listUploads } from "@/lib/google-drive";
+import {
+  DriveApiError,
+  driveFolderUrl,
+  getEventFolderLinks,
+  listFailures,
+  listRsvps,
+  listUploads,
+  listWishes,
+} from "@/lib/google-drive";
 import { ADMIN_COOKIE, isValidAdminSession } from "@/lib/upload-security";
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
 import { AdminLogin } from "@/components/admin/AdminLogin";
+import { FolderLinks, InviteLinkGenerator, RsvpPanel, WishesPanel } from "@/components/admin/AdminPanels";
 import { OrnamentDivider } from "@/components/illustrations/OrnamentDivider";
 
 export const metadata: Metadata = {
@@ -27,16 +36,33 @@ async function AdminGate() {
   const { config } = getDriveEnv();
   let records: AdminUploadRecord[] = [];
   let failures: AdminFailureRecord[] = [];
+  let rsvps: RsvpRecord[] = [];
+  let wishes: WishRecord[] = [];
+  let folders: Array<{ event: string; photos: string; videos: string }> = [];
   let error: string | null = null;
   if (config) {
     try {
-      [records, failures] = await Promise.all([listUploads(config), listFailures(config)]);
+      [records, failures, rsvps, wishes, folders] = await Promise.all([
+        listUploads(config),
+        listFailures(config),
+        listRsvps(config),
+        listWishes(config),
+        getEventFolderLinks(config),
+      ]);
     } catch (err) {
       error =
-        err instanceof DriveApiError ? `Google Drive error: ${err.message}` : "Couldn't load uploads from Google Drive. Please refresh.";
+        err instanceof DriveApiError ? `Google Drive error: ${err.message}` : "Couldn't load data from Google Drive. Please refresh.";
     }
   }
-  return <AdminDashboard records={records} failures={failures} error={error} driveConfigured={Boolean(config)} />;
+  return (
+    <div className="space-y-12">
+      <AdminDashboard records={records} failures={failures} error={error} driveConfigured={Boolean(config)} />
+      {config && <FolderLinks root={driveFolderUrl(config.rootFolderId)} folders={folders} />}
+      <RsvpPanel rsvps={rsvps} />
+      <WishesPanel wishes={wishes} />
+      <InviteLinkGenerator />
+    </div>
+  );
 }
 
 export default function AdminMemoriesPage() {

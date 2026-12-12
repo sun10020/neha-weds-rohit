@@ -12,22 +12,24 @@ function normalizeSpaces(value: string): string {
   return value.replace(/[\u202f\u00a0]/g, " ");
 }
 
-function format(iso: string, options: Intl.DateTimeFormatOptions): string {
+function format(iso: string, options: Intl.DateTimeFormatOptions, lang: "en" | "hi" = "en"): string {
   return normalizeSpaces(
-    new Intl.DateTimeFormat(wedding.locale, { timeZone: wedding.timezone, ...options }).format(
+    new Intl.DateTimeFormat(lang === "hi" ? "hi-IN" : wedding.locale, { timeZone: wedding.timezone, ...options }).format(
       new Date(iso),
     ),
   );
 }
 
+type L = "en" | "hi";
+
 /** "Sunday, 14 February 2027" */
-export function formatLongDate(iso: string): string {
-  return format(iso, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+export function formatLongDate(iso: string, lang: L = "en"): string {
+  return format(iso, { weekday: "long", day: "numeric", month: "long", year: "numeric" }, lang);
 }
 
 /** "14 February 2027" */
-export function formatDate(iso: string): string {
-  return format(iso, { day: "numeric", month: "long", year: "numeric" });
+export function formatDate(iso: string, lang: L = "en"): string {
+  return format(iso, { day: "numeric", month: "long", year: "numeric" }, lang);
 }
 
 /** "14 · 02 · 2027" */
@@ -43,22 +45,27 @@ export function formatDottedDate(iso: string): string {
 }
 
 /** "Sun" / "14" / "Feb" pieces for calendar style badges. */
-export function dateParts(iso: string): { weekday: string; day: string; month: string; year: string } {
+export function dateParts(iso: string, lang: L = "en"): { weekday: string; day: string; month: string; year: string } {
   return {
-    weekday: format(iso, { weekday: "short" }),
-    day: format(iso, { day: "numeric" }),
-    month: format(iso, { month: "short" }),
-    year: format(iso, { year: "numeric" }),
+    weekday: format(iso, { weekday: "short" }, lang),
+    day: format(iso, { day: "numeric" }, lang),
+    month: format(iso, { month: "short" }, lang),
+    year: format(iso, { year: "numeric" }, lang),
   };
 }
 
-/** "6:30 pm" */
-export function formatTime(iso: string): string {
+/** "6:30 pm" / "6:30 pm" (hi-IN uses "pm" too; we render Hindi as "शाम 6:30") */
+export function formatTime(iso: string, lang: L = "en"): string {
+  if (lang === "hi") {
+    const hour = Number(format(iso, { hour: "numeric", hour12: false }));
+    const period = hour < 4 ? "रात" : hour < 12 ? "सुबह" : hour < 16 ? "दोपहर" : hour < 20 ? "शाम" : "रात";
+    return `${period} ${format(iso, { hour: "numeric", minute: "2-digit", hour12: true }).replace(/\s?(am|pm)$/i, "")}`;
+  }
   return format(iso, { hour: "numeric", minute: "2-digit", hour12: true }).toLowerCase();
 }
 
-export function formatTimeRange(startIso: string, endIso: string): string {
-  return `${formatTime(startIso)} – ${formatTime(endIso)}`;
+export function formatTimeRange(startIso: string, endIso: string, lang: L = "en"): string {
+  return `${formatTime(startIso, lang)} – ${formatTime(endIso, lang)}`;
 }
 
 /** Short timezone label for the wedding timezone, e.g. "IST". */

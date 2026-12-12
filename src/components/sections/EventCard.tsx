@@ -4,10 +4,12 @@ import type { WeddingEvent } from "@/types/wedding";
 import { dateParts, formatLongDate, formatTimeRange, googleCalendarUrl } from "@/lib/date-utils";
 import { googleMapsDirectionsUrl } from "@/lib/utils";
 import { EventIllustration } from "@/components/illustrations/EventIllustration";
+import { T } from "@/i18n/T";
 
 export function EventCard({ event }: { event: WeddingEvent }) {
   const { theme, venue } = event;
   const d = dateParts(event.start);
+  const dh = dateParts(event.start, "hi");
   const address = [venue.name, ...venue.addressLines, venue.city].join(", ");
   const directions = venue.mapsUrl ?? googleMapsDirectionsUrl(venue.mapsQuery);
   const style = {
@@ -36,23 +38,23 @@ export function EventCard({ event }: { event: WeddingEvent }) {
         />
 
         <p className="mt-3 text-center text-[0.7rem] font-bold uppercase tracking-[0.28em] text-(--ev-primary)">
-          {event.tagline}
+          <T>{event.tagline}</T>
         </p>
         <h3
           id={`event-${event.id}-title`}
           className="mt-2 text-center font-serif text-[2.1rem] font-semibold leading-tight text-(--ev-primary)"
         >
-          {event.name}
+          <T>{event.name}</T>
         </h3>
-        <p className="mt-3 text-center font-serif text-lg italic leading-snug opacity-90">{event.description}</p>
+        <p className="mt-3 text-center font-serif text-lg italic leading-snug opacity-90"><T>{event.description}</T></p>
 
         <div className="my-6 flex items-center justify-center gap-4">
           <span className="h-px flex-1 bg-(--ev-secondary) opacity-60" />
           <div className="text-center leading-none">
-            <span className="block text-xs font-bold uppercase tracking-[0.2em] opacity-80">{d.weekday}</span>
+            <span className="block text-xs font-bold uppercase tracking-[0.2em] opacity-80"><T hi={dh.weekday}>{d.weekday}</T></span>
             <span className="block font-serif text-5xl font-semibold lining-nums text-(--ev-primary)">{d.day}</span>
             <span className="block text-xs font-bold uppercase tracking-[0.2em] opacity-80">
-              {d.month} {d.year}
+              <T hi={`${dh.month} ${dh.year}`}>{`${d.month} ${d.year}`}</T>
             </span>
           </div>
           <span className="h-px flex-1 bg-(--ev-secondary) opacity-60" />
@@ -63,23 +65,23 @@ export function EventCard({ event }: { event: WeddingEvent }) {
             <dt className="sr-only">Date and time</dt>
             <Clock className="mt-0.5 size-5 shrink-0 text-(--ev-primary)" aria-hidden />
             <dd>
-              <span className="block font-bold">{formatLongDate(event.start)}</span>
-              {formatTimeRange(event.start, event.end)}
+              <span className="block font-bold"><T hi={formatLongDate(event.start, "hi")}>{formatLongDate(event.start)}</T></span>
+              <T hi={formatTimeRange(event.start, event.end, "hi")}>{formatTimeRange(event.start, event.end)}</T>
             </dd>
           </div>
           <div className="flex gap-3">
             <dt className="sr-only">Venue</dt>
             <MapPin className="mt-0.5 size-5 shrink-0 text-(--ev-primary)" aria-hidden />
             <dd>
-              <span className="block font-bold">{venue.name}</span>
-              <address className="not-italic">{[...venue.addressLines, venue.city].join(", ")}</address>
+              <span className="block font-bold"><T>{venue.name}</T></span>
+              <address className="not-italic"><T>{[...venue.addressLines, venue.city].join(", ")}</T></address>
             </dd>
           </div>
           {event.dressCode && (
             <div className="flex gap-3">
               <dt className="sr-only">Dress code</dt>
               <Shirt className="mt-0.5 size-5 shrink-0 text-(--ev-primary)" aria-hidden />
-              <dd>{event.dressCode}</dd>
+              <dd><T>{event.dressCode}</T></dd>
             </div>
           )}
         </dl>
@@ -92,7 +94,7 @@ export function EventCard({ event }: { event: WeddingEvent }) {
             className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-(--ev-primary) px-4 text-sm font-bold text-white shadow-sm transition hover:brightness-110"
           >
             <Navigation className="size-4" aria-hidden />
-            Directions
+            <T>Directions</T>
           </a>
           <a
             href={googleCalendarUrl({
@@ -107,7 +109,7 @@ export function EventCard({ event }: { event: WeddingEvent }) {
             className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-(--ev-primary) px-4 text-sm font-bold text-(--ev-primary) transition hover:bg-(--ev-primary) hover:text-white"
           >
             <CalendarPlus className="size-4" aria-hidden />
-            Add to Calendar
+            <T>Add to Calendar</T>
           </a>
         </div>
       </div>

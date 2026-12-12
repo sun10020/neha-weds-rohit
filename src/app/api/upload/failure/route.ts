@@ -19,7 +19,7 @@ const schema = z.object({
  * Best-effort: never blocks the guest.
  */
 export async function POST(req: NextRequest) {
-  const blocked = guard(req, "failure", 40, 15 * 60_000);
+  const blocked = await guard(req, "failure", 40, 15 * 60_000);
   if (blocked) return blocked;
   const body = await parseBody(req, schema);
   if ("response" in body) return body.response;

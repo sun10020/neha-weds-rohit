@@ -18,9 +18,9 @@
   --color-ink-dark: #342a22;
   --color-ink-soft: #7a6a58;
 
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-lato), "Lato", system-ui, sans-serif;
-  --font-script: var(--font-great-vibes), "Great Vibes", cursive;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", var(--font-tiro), Georgia, serif;
+  --font-sans: var(--font-lato), "Lato", var(--font-tiro), system-ui, sans-serif;
+  --font-script: var(--font-great-vibes), "Great Vibes", var(--font-tiro), cursive;
   --font-devanagari: var(--font-tiro), "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
 
   --shadow-card: 0 1px 2px rgb(52 42 34 / 0.04), 0 12px 32px -12px rgb(52 42 34 / 0.18);
@@ -182,6 +182,15 @@ body.scroll-locked {
 /* Returning visitors skip the welcome screen with no flash (set by an inline script). */
 html[data-intro="seen"] [data-welcome-screen] {
   display: none;
+}
+
+/* Bilingual text: <T> renders both languages, the active one is shown. */
+html:not([data-lang="hi"]) [data-lang-hi],
+html[data-lang="hi"] [data-lang-en] {
+  display: none !important;
+}
+[lang="hi"] {
+  letter-spacing: normal;
 }
 
 @layer components {

@@ -11,6 +11,7 @@ import { FloralCorner } from "@/components/illustrations/FloralCorner";
 import { Mandala } from "@/components/illustrations/Mandala";
 import { OrnamentDivider } from "@/components/illustrations/OrnamentDivider";
 import { WeddingUploadForm } from "@/components/uploads/WeddingUploadForm";
+import { T } from "@/i18n/T";
 
 export const metadata: Metadata = {
   title: "Share Memories",
@@ -55,10 +56,10 @@ export default function ShareMemoriesPage() {
 
         <header className="mx-auto max-w-3xl px-5 text-center">
           <p className="eyebrow">{wedding.hashtag}</p>
-          <h1 className="mt-3 text-[2.9rem] font-medium leading-[1.05] sm:text-7xl">Every Picture Tells a Story</h1>
+          <h1 className="mt-3 text-[2.9rem] font-medium leading-[1.05] sm:text-7xl"><T>Every Picture Tells a Story</T></h1>
           <OrnamentDivider className="mt-5" />
           <p className="mt-5 font-serif text-xl italic text-ink-soft sm:text-2xl">
-            Help us capture the moments we might miss. Share your beautiful photos and videos with us!
+            <T>Help us capture the moments we might miss. Share your beautiful photos and videos with us!</T>
           </p>
         </header>
 
@@ -70,7 +71,7 @@ export default function ShareMemoriesPage() {
 
         <section aria-labelledby="tips-title" className="mx-auto mt-16 max-w-4xl px-5">
           <h2 id="tips-title" className="text-center text-3xl font-medium">
-            Tips for sharing from your phone
+            <T>Tips for sharing from your phone</T>
           </h2>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
             {TIPS.map(({ icon: Icon, title, text }) => (
@@ -79,8 +80,8 @@ export default function ShareMemoriesPage() {
                   <Icon className="size-5" aria-hidden />
                 </span>
                 <div>
-                  <p className="font-bold text-ink-dark">{title}</p>
-                  <p className="text-sm text-ink">{text}</p>
+                  <p className="font-bold text-ink-dark"><T>{title}</T></p>
+                  <p className="text-sm text-ink"><T>{text}</T></p>
                 </div>
               </li>
             ))}

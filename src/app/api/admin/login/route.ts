@@ -13,7 +13,7 @@ const schema = z.object({ password: z.string().min(1).max(200) });
 
 /** POST /api/admin/login — password login, sets an httpOnly signed session cookie. */
 export async function POST(req: NextRequest) {
-  const blocked = guard(req, "admin-login", 6, 15 * 60_000);
+  const blocked = await guard(req, "admin-login", 6, 15 * 60_000);
   if (blocked) return blocked;
   if (!getAdminPassword() || !getAppSecret()) {
     return jsonError(503, "Admin access is not configured. Set ADMIN_PASSWORD and APP_SECRET.", "not_configured");

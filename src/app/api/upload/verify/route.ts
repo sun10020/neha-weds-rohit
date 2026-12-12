@@ -12,7 +12,7 @@ const schema = z.object({ accessCode: z.string().max(100).optional() });
  * wedding access code before a guest starts selecting files.
  */
 export async function POST(req: NextRequest) {
-  const blocked = guard(req, "verify", 20, 10 * 60_000);
+  const blocked = await guard(req, "verify", 20, 10 * 60_000);
   if (blocked) return blocked;
   const body = await parseBody(req, schema);
   if ("response" in body) return body.response;

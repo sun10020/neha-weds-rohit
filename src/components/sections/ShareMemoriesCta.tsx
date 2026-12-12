@@ -2,6 +2,7 @@ import { Camera, Images, Upload } from "lucide-react";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { FloralCorner } from "@/components/illustrations/FloralCorner";
 import { ButtonLink } from "@/components/ui/Button";
+import { T } from "@/i18n/T";
 
 export function ShareMemoriesCta() {
   return (
@@ -16,16 +17,15 @@ export function ShareMemoriesCta() {
               <Camera className="size-7" aria-hidden />
               <Images className="size-7" aria-hidden />
             </div>
-            <p className="eyebrow mt-4 text-gold-light">Share memories</p>
+            <p className="eyebrow mt-4 text-gold-light"><T>Share memories</T></p>
             <h2 id="memories-cta-title" className="mt-3 text-4xl font-medium text-ivory sm:text-6xl">
-              Every Picture Tells a Story
+              <T>Every Picture Tells a Story</T>
             </h2>
             <p className="mx-auto mt-4 max-w-xl font-serif text-xl italic text-ivory/85">
-              Help us capture the moments we might miss. Upload your photos and videos from any celebration — straight from
-              your phone.
+              <T>{"Help us capture the moments we might miss. Upload your photos and videos from any celebration — straight from your phone."}</T>
             </p>
             <ButtonLink href="/share-memories" variant="gold" size="lg" className="mt-8" icon={<Upload className="size-5" aria-hidden />}>
-              Upload Photos &amp; Videos
+              <T>Upload Photos & Videos</T>
             </ButtonLink>
           </div>
         </div>

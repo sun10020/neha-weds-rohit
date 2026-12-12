@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { GalleryImage } from "@/types/wedding";
 import { cn } from "@/lib/utils";
+import { T } from "@/i18n/T";
 
 function GalleryImg({ image, sizes, className }: { image: GalleryImage; sizes: string; className?: string }) {
   return (
@@ -113,7 +114,7 @@ function Lightbox({
               sizes="100vw"
               className="pointer-events-none max-h-[72dvh] w-auto max-w-full rounded-lg object-contain shadow-2xl"
             />
-            <figcaption className="mt-4 text-center font-serif text-xl italic text-ivory/90">{image.caption}</figcaption>
+            <figcaption className="mt-4 text-center font-serif text-xl italic text-ivory/90"><T>{image.caption}</T></figcaption>
           </motion.figure>
         </AnimatePresence>
 
@@ -185,7 +186,7 @@ export function GalleryClient({ images }: { images: GalleryImage[] }) {
       {/* Carousel */}
       <div className="relative">
         <div className="mb-4 flex items-end justify-between gap-4 px-1">
-          <p className="font-serif text-2xl italic text-ink">Swipe through our favourite frames</p>
+          <p className="font-serif text-2xl italic text-ink"><T>Swipe through our favourite frames</T></p>
           <div className="hidden gap-2 sm:flex">
             <button type="button" onClick={() => scrollTrack(-1)} aria-label="Scroll photos left" className="grid size-11 place-items-center rounded-full border border-gold/50 bg-ivory text-gold-dark transition hover:bg-gold hover:text-ivory">
               <ChevronLeft className="size-5" aria-hidden />
@@ -212,7 +213,7 @@ export function GalleryClient({ images }: { images: GalleryImage[] }) {
             >
               <GalleryImg image={image} sizes="256px" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
               <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-[#1e1813]/70 to-transparent px-4 pb-3 pt-10 text-left font-serif text-lg italic text-ivory">
-                {image.caption}
+                <T>{image.caption}</T>
               </span>
             </button>
           ))}
@@ -241,7 +242,7 @@ export function GalleryClient({ images }: { images: GalleryImage[] }) {
               </span>
             </button>
             <figcaption className="mt-2 px-1 text-center font-serif text-base italic text-ink-soft sm:text-lg">
-              {image.caption}
+              <T>{image.caption}</T>
             </figcaption>
           </figure>
         ))}

@@ -6,12 +6,15 @@ export interface GreetingInput {
   message: string;
 }
 
-export function buildGreetingMessage({ guestName, relationship, message }: GreetingInput): string {
+export function buildGreetingMessage(
+  { guestName, relationship, message }: GreetingInput,
+  opts: { format?: string; bride?: string; groom?: string; fallbackGuest?: string } = {},
+): string {
   const rel = relationship?.trim() ? ` (${relationship.trim()})` : "";
-  return wedding.whatsapp.greetingFormat
-    .replaceAll("{bride}", wedding.bride.firstName)
-    .replaceAll("{groom}", wedding.groom.firstName)
-    .replaceAll("{guest}", guestName.trim() || "Your guest")
+  return (opts.format ?? wedding.whatsapp.greetingFormat)
+    .replaceAll("{bride}", opts.bride ?? wedding.bride.firstName)
+    .replaceAll("{groom}", opts.groom ?? wedding.groom.firstName)
+    .replaceAll("{guest}", guestName.trim() || opts.fallbackGuest || "Your guest")
     .replaceAll("{relationship}", rel)
     .replaceAll("{message}", message.trim());
 }

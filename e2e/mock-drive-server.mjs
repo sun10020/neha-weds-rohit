@@ -58,6 +58,7 @@ function publicFile(f) {
     size: f.size !== undefined ? String(f.size) : undefined,
     createdTime: f.createdTime,
     appProperties: f.appProperties,
+    description: f.description,
     trashed: false,
     webViewLink: `https://drive.google.com/file/d/${f.id}/view`,
   };
@@ -204,6 +205,16 @@ const server = createServer(async (req, res) => {
     const id = newId();
     files.set(id, { id, ...meta, createdTime: new Date().toISOString() });
     return send(res, 200, { id, name: meta.name });
+  }
+  if (path.startsWith("/drive/v3/files/") && req.method === "PATCH") {
+    const f = files.get(decodeURIComponent(path.split("/").pop()));
+    if (!f) return send(res, 404, { error: { message: "File not found" } });
+    const patch = JSON.parse((await readBody(req)).toString() || "{}");
+    if (patch.appProperties) {
+      f.appProperties = { ...(f.appProperties ?? {}) };
+      for (const [k, v] of Object.entries(patch.appProperties)) if (v === null) delete f.appProperties[k]; else f.appProperties[k] = v;
+    }
+    return send(res, 200, { id: f.id });
   }
   if (path.startsWith("/drive/v3/files/") && req.method === "GET") {
     const f = files.get(decodeURIComponent(path.split("/").pop()));

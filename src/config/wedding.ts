@@ -315,6 +315,21 @@ export const wedding: WeddingConfig = {
     ],
   },
 
+  rsvp: {
+    enabled: true,
+    deadline: "2027-01-15T23:59:00+05:30",
+    maxGuests: 8,
+    dietaryOptions: ["Vegetarian", "Jain", "Vegan", "Non-vegetarian", "No preference"],
+  },
+
+  liveStream: {
+    // Paste your YouTube Live / Zoom / Google Meet link to show a "Watch live" button during the ceremony.
+    url: "",
+    label: "Watch the pheras live",
+    showFrom: "2027-02-14T17:30:00+05:30",
+    showUntil: "2027-02-15T01:00:00+05:30",
+  },
+
   music: {
     // Placeholder ambient track generated for this project (royalty-free).
     // Replace with your own licensed song, e.g. /music/our-song.mp3

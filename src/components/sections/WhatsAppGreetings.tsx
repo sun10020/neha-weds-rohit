@@ -3,10 +3,13 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Copy, Heart, Info, Send } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { wedding } from "@/config/wedding";
+import { useT } from "@/i18n/client";
+import { T } from "@/i18n/T";
+import { useInvitedGuest } from "@/lib/invited-guest";
 import { cn } from "@/lib/utils";
 import { buildGreetingMessage, openExternal, whatsAppChatUrl } from "@/lib/whatsapp";
 import { FloralCorner } from "@/components/illustrations/FloralCorner";
@@ -16,6 +19,7 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 const MESSAGE_MAX = 600;
 
+// Messages are English keys; they're translated when rendered.
 const greetingSchema = z.object({
   guestName: z.string().trim().min(2, "Please enter your name (at least 2 letters).").max(60, "Name is too long."),
   relationship: z.string().trim().max(60, "Keep this under 60 characters.").optional().or(z.literal("")),
@@ -23,12 +27,14 @@ const greetingSchema = z.object({
     .string()
     .trim()
     .min(5, "Please write a short wish (or pick a suggestion above).")
-    .max(MESSAGE_MAX, `Please keep your wish under ${MESSAGE_MAX} characters.`),
+    .max(MESSAGE_MAX, "Please keep your wish under 600 characters."),
 });
 
 type GreetingValues = z.infer<typeof greetingSchema>;
 
 export function WhatsAppGreetings() {
+  const t = useT();
+  const invitedGuest = useInvitedGuest();
   const [opened, setOpened] = useState(false);
   const [copied, setCopied] = useState(false);
   const {
@@ -44,10 +50,22 @@ export function WhatsAppGreetings() {
     defaultValues: { guestName: "", relationship: "", message: "" },
   });
   const values = useWatch({ control });
-  const preview = buildGreetingMessage({
-    guestName: values.guestName || "Your name",
+
+  useEffect(() => {
+    if (invitedGuest && !getValues("guestName")) setValue("guestName", invitedGuest);
+  }, [invitedGuest, getValues, setValue]);
+
+  const compose = (input: GreetingValues | { guestName: string; relationship?: string; message: string }) =>
+    buildGreetingMessage(input, {
+      format: t(wedding.whatsapp.greetingFormat),
+      bride: t(wedding.bride.firstName),
+      groom: t(wedding.groom.firstName),
+    });
+
+  const preview = compose({
+    guestName: values.guestName || t("Your name"),
     relationship: values.relationship,
-    message: values.message || "Your heartfelt wishes will appear here…",
+    message: values.message || t("Your heartfelt wishes will appear here…"),
   });
   const messageLength = values.message?.length ?? 0;
 
@@ -59,7 +77,7 @@ export function WhatsAppGreetings() {
       void trigger();
       return;
     }
-    openExternal(whatsAppChatUrl(buildGreetingMessage(parsed.data)));
+    openExternal(whatsAppChatUrl(compose(parsed.data)));
     setOpened(true);
   };
 
@@ -70,7 +88,7 @@ export function WhatsAppGreetings() {
       return;
     }
     try {
-      await navigator.clipboard.writeText(buildGreetingMessage(parsed.data));
+      await navigator.clipboard.writeText(compose(parsed.data));
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
@@ -84,61 +102,62 @@ export function WhatsAppGreetings() {
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label htmlFor="wa-name" className="label">
-              Your name <span className="text-rose-dark">*</span>
+              <T>Your name</T> <span className="text-rose-dark">*</span>
             </label>
             <input
               id="wa-name"
               className="field"
               autoComplete="name"
-              placeholder="e.g. Priya Malhotra"
+              placeholder={t("e.g. Priya Malhotra")}
               aria-invalid={errors.guestName ? "true" : "false"}
               aria-describedby={errors.guestName ? "wa-name-error" : undefined}
               {...register("guestName")}
             />
-            {errors.guestName && (
+            {errors.guestName?.message && (
               <p id="wa-name-error" className="field-error" role="alert">
-                {errors.guestName.message}
+                <T>{errors.guestName.message}</T>
               </p>
             )}
           </div>
           <div>
             <label htmlFor="wa-relationship" className="label">
-              Relationship <span className="font-normal text-ink-soft">(optional)</span>
+              <T>Relationship</T> <span className="font-normal text-ink-soft">(<T>optional</T>)</span>
             </label>
             <input
               id="wa-relationship"
               className="field"
-              placeholder="e.g. Bride's college friend"
+              placeholder={t("e.g. Bride's college friend")}
               aria-invalid={errors.relationship ? "true" : "false"}
               {...register("relationship")}
             />
-            {errors.relationship && (
+            {errors.relationship?.message && (
               <p className="field-error" role="alert">
-                {errors.relationship.message}
+                <T>{errors.relationship.message}</T>
               </p>
             )}
           </div>
         </div>
 
         <fieldset className="mt-6">
-          <legend className="label">Need inspiration? Tap a wish</legend>
+          <legend className="label">
+            <T>Need inspiration? Tap a wish</T>
+          </legend>
           <div className="flex flex-wrap gap-2">
-            {wedding.whatsapp.templates.map((t) => {
-              const selected = values.message === t.message;
+            {wedding.whatsapp.templates.map((tpl) => {
+              const message = t(tpl.message);
+              const selected = values.message === message;
               return (
                 <button
-                  key={t.id}
+                  key={tpl.id}
                   type="button"
                   aria-pressed={selected}
-                  onClick={() => setValue("message", t.message, { shouldValidate: true, shouldDirty: true })}
+                  onClick={() => setValue("message", message, { shouldValidate: true, shouldDirty: true })}
                   className={cn(
                     "min-h-10 rounded-full border px-4 text-sm font-bold transition",
-                    selected
-                      ? "border-olive bg-olive text-ivory"
-                      : "border-gold/50 bg-ivory text-ink hover:border-gold hover:bg-sand",
+                    selected ? "border-olive bg-olive text-ivory" : "border-gold/50 bg-ivory text-ink hover:border-gold hover:bg-sand",
                   )}
                 >
-                  {t.label}
+                  <T>{tpl.label}</T>
                 </button>
               );
             })}
@@ -148,7 +167,7 @@ export function WhatsAppGreetings() {
         <div className="mt-6">
           <div className="flex items-baseline justify-between">
             <label htmlFor="wa-message" className="label">
-              Your wishes <span className="text-rose-dark">*</span>
+              <T>Your wishes</T> <span className="text-rose-dark">*</span>
             </label>
             <span className={cn("text-xs", messageLength > MESSAGE_MAX ? "text-rose-dark" : "text-ink-soft")}>
               {messageLength}/{MESSAGE_MAX}
@@ -158,21 +177,21 @@ export function WhatsAppGreetings() {
             id="wa-message"
             rows={5}
             className="field resize-y leading-relaxed"
-            placeholder="Write something from the heart…"
+            placeholder={t("Write something from the heart…")}
             aria-invalid={errors.message ? "true" : "false"}
             aria-describedby={errors.message ? "wa-message-error" : undefined}
             {...register("message")}
           />
-          {errors.message && (
+          {errors.message?.message && (
             <p id="wa-message-error" className="field-error" role="alert">
-              {errors.message.message}
+              <T>{errors.message.message}</T>
             </p>
           )}
         </div>
 
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
           <Button type="submit" variant="whatsapp" size="lg" className="flex-1" icon={<WhatsAppIcon className="size-5" />}>
-            Send on WhatsApp
+            <T>Send on WhatsApp</T>
           </Button>
           <Button
             variant="outline"
@@ -180,14 +199,17 @@ export function WhatsAppGreetings() {
             onClick={copyMessage}
             icon={copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
           >
-            {copied ? "Copied" : "Copy message"}
+            <T>{copied ? "Copied" : "Copy message"}</T>
           </Button>
         </div>
 
         <p id="wa-note" className="mt-4 flex gap-2 text-sm text-ink-soft">
           <Info className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
-          WhatsApp will open with your message ready for {wedding.whatsapp.recipientLabel}. Nothing is sent until you tap
-          Send inside WhatsApp.
+          <span>
+            <T vars={{ couple: wedding.whatsapp.recipientLabel }}>
+              {"WhatsApp will open with your message ready for {couple}. Nothing is sent until you tap Send inside WhatsApp."}
+            </T>
+          </span>
         </p>
 
         <AnimatePresence>
@@ -201,8 +223,11 @@ export function WhatsAppGreetings() {
             >
               <Send className="mt-0.5 size-5 shrink-0" aria-hidden />
               <p>
-                <strong>WhatsApp has been opened.</strong> Your message is prefilled — please tap <em>Send</em> in WhatsApp to
-                deliver your wishes. If nothing opened, check your pop-up blocker or use “Copy message”.
+                <T>
+                  {
+                    "WhatsApp has been opened. Your message is prefilled — please tap Send in WhatsApp to deliver your wishes. If nothing opened, check your pop-up blocker or use “Copy message”."
+                  }
+                </T>
               </p>
             </motion.div>
           )}
@@ -210,20 +235,26 @@ export function WhatsAppGreetings() {
       </form>
 
       <div className="lg:sticky lg:top-24">
-        <p className="eyebrow mb-3 text-center">Live preview</p>
+        <p className="eyebrow mb-3 text-center">
+          <T>Live preview</T>
+        </p>
         <div className="paper relative overflow-hidden rounded-[2rem] border border-gold/40 p-7 pt-10 shadow-[var(--shadow-soft)] sm:p-9 sm:pt-12">
           <FloralCorner corner="top-left" className="absolute -left-4 -top-4 w-28" />
           <FloralCorner corner="bottom-right" className="absolute -bottom-4 -right-4 w-28" />
           <div className="relative text-center">
             <Heart className="mx-auto size-7 fill-rose text-rose" aria-hidden />
-            <p className="mt-2 font-script text-4xl text-ink-dark">With Love</p>
+            <p className="mt-2 font-script text-4xl text-ink-dark">
+              <T>With Love</T>
+            </p>
             <OrnamentDivider className="mt-2 w-44" />
           </div>
           <div className="relative mt-6 rounded-2xl rounded-tr-sm bg-[#e7f3df] p-4 text-left shadow-sm">
             <p className="whitespace-pre-wrap break-words text-[0.95rem] leading-relaxed text-[#1f2a1c]" aria-live="polite">
               {preview}
             </p>
-            <span className="mt-2 block text-right text-[0.7rem] text-[#5b6b55]">Preview · not sent</span>
+            <span className="mt-2 block text-right text-[0.7rem] text-[#5b6b55]">
+              <T>Preview · not sent</T>
+            </span>
           </div>
         </div>
       </div>

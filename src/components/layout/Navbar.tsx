@@ -9,6 +9,9 @@ import { wedding } from "@/config/wedding";
 import { cn } from "@/lib/utils";
 import { FloralCorner } from "@/components/illustrations/FloralCorner";
 import { useOptionalExperience } from "@/components/providers/ExperienceProvider";
+import { useT } from "@/i18n/client";
+import { LanguageToggle } from "@/i18n/LanguageToggle";
+import { T } from "@/i18n/T";
 
 const SECTIONS = [
   { id: "home", label: "Home" },
@@ -16,12 +19,14 @@ const SECTIONS = [
   { id: "events", label: "Celebrations" },
   { id: "gallery", label: "Gallery" },
   { id: "invitation", label: "Invitation" },
+  { id: "rsvp", label: "RSVP" },
   { id: "wishes", label: "Wishes" },
   { id: "venue", label: "Venue" },
 ] as const;
 
 export function Navbar() {
   const pathname = usePathname();
+  const t = useT();
   const isHome = pathname === "/";
   const experience = useOptionalExperience();
   const hidden = isHome && experience !== null && !experience.introDone;
@@ -89,18 +94,18 @@ export function Navbar() {
             {wedding.groom.firstName[0]}
           </Link>
 
-          <ul className="hidden items-center gap-1 lg:flex">
+          <ul className="hidden items-center gap-0.5 xl:flex">
             {SECTIONS.map((s) => (
               <li key={s.id}>
                 <Link
                   href={href(s.id)}
                   aria-current={isHome && active === s.id ? "true" : undefined}
                   className={cn(
-                    "relative rounded-full px-3 py-2 text-[0.82rem] font-bold uppercase tracking-[0.14em] text-ink transition-colors hover:text-gold-dark",
+                    "relative rounded-full px-2.5 py-2 text-[0.8rem] font-bold uppercase tracking-[0.12em] text-ink transition-colors hover:text-gold-dark",
                     isHome && active === s.id && "text-gold-dark",
                   )}
                 >
-                  {s.label}
+                  <T>{s.label}</T>
                   {isHome && active === s.id && (
                     <motion.span layoutId="nav-dot" className="absolute inset-x-3 -bottom-0.5 h-px bg-gold" />
                   )}
@@ -110,6 +115,7 @@ export function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
+            <LanguageToggle className="hidden sm:inline-flex" />
             <Link
               href="/share-memories"
               className={cn(
@@ -118,13 +124,13 @@ export function Navbar() {
               )}
             >
               <Camera aria-hidden className="size-4" />
-              Share Memories
+              <T>Share Memories</T>
             </Link>
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="grid size-11 place-items-center rounded-full text-ink-dark transition hover:bg-gold/10 lg:hidden"
-              aria-label="Open menu"
+              className="grid size-11 place-items-center rounded-full text-ink-dark transition hover:bg-gold/10 xl:hidden"
+              aria-label={t("Open menu")}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
             >
@@ -141,7 +147,7 @@ export function Navbar() {
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
-            className="paper fixed inset-0 z-[80] overflow-y-auto lg:hidden"
+            className="paper fixed inset-0 z-[80] overflow-y-auto xl:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -151,17 +157,20 @@ export function Navbar() {
             <FloralCorner corner="bottom-left" className="pointer-events-none absolute -bottom-6 -left-6 w-44" />
             <div className="flex items-center justify-between px-5 pt-4">
               <span className="font-script text-3xl text-ink-dark">
-                {wedding.bride.firstName} &amp; {wedding.groom.firstName}
+                <T>{wedding.bride.firstName}</T> &amp; <T>{wedding.groom.firstName}</T>
               </span>
-              <button
-                type="button"
-                onClick={() => setMenuOpen(false)}
-                className="grid size-11 place-items-center rounded-full bg-ivory/80 text-ink-dark shadow-sm"
-                aria-label="Close menu"
-                autoFocus
-              >
-                <X className="size-6" aria-hidden />
-              </button>
+              <div className="flex items-center gap-2">
+                <LanguageToggle />
+                <button
+                  type="button"
+                  onClick={() => setMenuOpen(false)}
+                  className="grid size-11 place-items-center rounded-full bg-ivory/80 text-ink-dark shadow-sm"
+                  aria-label={t("Close menu")}
+                  autoFocus
+                >
+                  <X className="size-6" aria-hidden />
+                </button>
+              </div>
             </div>
             <ul className="relative mt-8 flex flex-col items-center gap-1 px-6 pb-16">
               {SECTIONS.map((s, i) => (
@@ -176,7 +185,7 @@ export function Navbar() {
                     onClick={() => setMenuOpen(false)}
                     className="block px-6 py-2.5 font-serif text-3xl text-ink-dark transition hover:text-gold-dark"
                   >
-                    {s.label}
+                    <T>{s.label}</T>
                   </Link>
                 </motion.li>
               ))}
@@ -186,7 +195,7 @@ export function Navbar() {
                   onClick={() => setMenuOpen(false)}
                   className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-olive px-7 font-bold text-ivory shadow"
                 >
-                  <Camera aria-hidden className="size-5" /> Share Memories
+                  <Camera aria-hidden className="size-5" /> <T>Share Memories</T>
                 </Link>
               </motion.li>
             </ul>
