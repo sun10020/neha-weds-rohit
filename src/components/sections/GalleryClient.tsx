@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
+import { wedding } from "@/config/wedding";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -186,7 +187,7 @@ export function GalleryClient({ images }: { images: GalleryImage[] }) {
       {/* Carousel */}
       <div className="relative">
         <div className="mb-4 flex items-end justify-between gap-4 px-1">
-          <p className="font-serif text-2xl italic text-ink"><T>Swipe through our favourite frames</T></p>
+          <p className="font-serif text-2xl italic text-ink"><T>{wedding.sections.gallery.carouselHint}</T></p>
           <div className="hidden gap-2 sm:flex">
             <button type="button" onClick={() => scrollTrack(-1)} aria-label="Scroll photos left" className="grid size-11 place-items-center rounded-full border border-gold/50 bg-ivory text-gold-dark transition hover:bg-gold hover:text-ivory">
               <ChevronLeft className="size-5" aria-hidden />

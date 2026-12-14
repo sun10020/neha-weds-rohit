@@ -1,4 +1,5 @@
 import { enabledEvents } from "@/config/features";
+import { wedding } from "@/config/wedding";
 import { formatDate } from "@/lib/date-utils";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -20,8 +21,8 @@ export function EventSection() {
       <div className="container-narrow">
         <SectionHeading
           id="events-title"
-          eyebrow="Wedding celebrations"
-          title="Join Us in Celebrating"
+          eyebrow={wedding.sections.events.eyebrow}
+          title={wedding.sections.events.title}
           subtitle={range("en") ?? "Our wedding celebrations"}
           subtitleHi={range("hi")}
         />

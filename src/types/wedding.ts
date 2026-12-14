@@ -104,11 +104,14 @@ export interface WeddingConfig {
     mantra: string;
     invitationMessage: string;
     buttonLabel: string;
+    envelopeLabel: string;
+    soundHint: string;
   };
   hero: {
     announcement: string;
     subline: string;
     photo: ImageAsset;
+    countdownLabel: string;
   };
   story: {
     title: string;
@@ -184,6 +187,34 @@ export interface WeddingConfig {
   seo: {
     title: string;
     description: string;
+  };
+  /** Headings & copy for every section (everything not tied to a specific data block). */
+  sections: SectionsText;
+  /** Optional overrides for built-in English UI labels: { "Directions": "Get there" }. */
+  uiText?: Record<string, string>;
+}
+
+export interface SectionCopy {
+  eyebrow: string;
+  title?: string;
+  subtitle?: string;
+}
+
+export interface SectionsText {
+  story: SectionCopy;
+  events: SectionCopy & { title: string };
+  gallery: SectionCopy & { carouselHint: string };
+  invitation: SectionCopy & { title: string; complimentsLabel: string; joiner: string };
+  rsvp: SectionCopy & { title: string };
+  whatsapp: SectionCopy & { title: string; shareQuestion: string };
+  guestbook: SectionCopy & { title: string };
+  venue: SectionCopy;
+  shareMemories: { eyebrow: string; title: string; text: string; button: string };
+  uploadPage: {
+    title: string;
+    subtitle: string;
+    tipsTitle: string;
+    tips: { icon: "wifi" | "clock" | "battery" | "lock"; title: string; text: string }[];
   };
 }
 

@@ -8,7 +8,7 @@ export function RsvpSection() {
   return (
     <section id="rsvp" aria-labelledby="rsvp-title" className="section paper-sand overflow-hidden">
       <div className="container-narrow">
-        <SectionHeading id="rsvp-title" eyebrow="Kindly respond" title="RSVP" subtitle="Let us know if you'll be celebrating with us" />
+        <SectionHeading id="rsvp-title" eyebrow={wedding.sections.rsvp.eyebrow} title={wedding.sections.rsvp.title} subtitle={wedding.sections.rsvp.subtitle} />
         <RsvpForm />
       </div>
     </section>

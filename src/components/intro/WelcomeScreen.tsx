@@ -131,7 +131,7 @@ export function WelcomeScreen() {
                 <T>{phase === "closed" ? wedding.intro.buttonLabel : "Opening…"}</T>
               </Button>
               <p className="mt-3 text-xs tracking-wide text-ink-soft">
-                <T>Best experienced with sound on 🎶</T>
+                <T>{wedding.intro.soundHint}</T>
               </p>
             </div>
           </div>

@@ -46,7 +46,7 @@ export function OurStory() {
     <section id="story" aria-labelledby="story-title" className="section paper-sand overflow-hidden">
       <FloralCorner corner="top-right" className="absolute -right-8 -top-8 w-40 opacity-80 sm:w-60" />
       <div className="container-narrow">
-        <SectionHeading id="story-title" eyebrow="The beginning of forever" title={story.title} subtitle={story.subtitle} />
+        <SectionHeading id="story-title" eyebrow={wedding.sections.story.eyebrow} title={story.title} subtitle={story.subtitle} />
 
         <div className="relative grid gap-8 md:grid-cols-2 md:gap-10">
           <PersonCard person={bride} role="The Bride" delay={0} />

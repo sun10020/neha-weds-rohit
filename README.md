@@ -2,7 +2,7 @@
 
 A premium, interactive Indian wedding invitation built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4** and **Framer Motion**, ready for **Vercel**. Guests can open an animated envelope, follow a live countdown, explore every celebration, browse the gallery, print the formal invitation, send wishes on WhatsApp, sign the guestbook, find the venue, and **upload their photos and videos straight into the couple's private Google Drive**.
 
-> All names, dates, venues and photos are configured in **one file**: [`src/config/wedding.ts`](src/config/wedding.ts). No component needs to change.
+> All names, dates, venues and photos are configured in **one JSON file**: [`src/config/wedding.json`](src/config/wedding.json). No component needs to change, so the site works as a **template** for any couple.
 >
 > Every page, section and celebration can be switched on or off in [`src/config/features.json`](src/config/features.json) (all `true` by default). Set a flag to `false` and redeploy — the block, its menu link and footer link disappear. `pages.shareMemories: false` turns `/share-memories` into a 404.
 
@@ -70,7 +70,19 @@ Without Google credentials the upload page runs in a **clearly labelled developm
 
 ## Personalising the website
 
-Edit [`src/config/wedding.ts`](src/config/wedding.ts):
+### Using this as a template for another couple
+
+All site content is in three JSON files:
+
+| File | What it controls |
+| --- | --- |
+| [`src/config/wedding.json`](src/config/wedding.json) | Every text and detail: names, parents, bios, story/memories, quotes, events, dates, venues, addresses, map links/coordinates, gallery captions, invitation wording, WhatsApp number & templates, RSVP, live stream, music, section headings, upload page copy, SEO |
+| [`src/config/translations.hi.json`](src/config/translations.hi.json) | Hindi text, keyed by the exact English text. Add an entry for each new English string. Anything missing shows in English |
+| [`src/config/features.json`](src/config/features.json) | On/off switches for pages, sections and events |
+
+Steps: copy the repo, edit the three JSON files, replace the photos in `public/images` and the music, then deploy. Build-time checks in [`src/config/wedding.ts`](src/config/wedding.ts) stop the build with a clear message if required fields (names, dates, event ids) are invalid. `uiText` in `wedding.json` can rename any built-in button or label, e.g. `{ "Get Directions": "Directions" }`.
+
+Key fields in `wedding.json`:
 
 - **Couple** — names, parents' line, short bios, portrait paths.
 - **Dates** — ISO strings with offset, e.g. `"2027-02-14T18:30:00+05:30"`. `weddingDate` drives the countdown; `timezone` (default `Asia/Kolkata`) controls how every time is displayed, so all guests see the same local wedding time.
@@ -267,7 +279,7 @@ src/
     animations/    FlowerPetals, ScrollReveal
     illustrations/ Ganesha, FloralCorner, Lotus/Rose/Marigold, EventIllustration, Mandala, dividers
     ui/            Button, SectionHeading, ImagePlaceholder, WhatsAppIcon
-  config/wedding.ts            ← all wedding content
+  config/wedding.json          ← all wedding content (template)
   lib/
     google-drive.ts            Drive REST client (server only)
     upload-security.ts         rate limiting, access code, signed tokens, origin checks, admin session

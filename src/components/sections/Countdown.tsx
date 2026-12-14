@@ -92,7 +92,7 @@ export function Countdown({ className }: { className?: string }) {
         })}
       </div>
       <p className="mt-3 text-center text-xs tracking-wide text-ink-soft">
-        <T>Counting down to the pheras</T> · {timezoneLabel()}
+        <T>{wedding.hero.countdownLabel}</T> · {timezoneLabel()}
       </p>
     </div>
   );

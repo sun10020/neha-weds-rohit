@@ -10,17 +10,17 @@ export function WhatsAppSection() {
       <div className="container-narrow">
         <SectionHeading
           id="whatsapp-title"
-          eyebrow="Blessings & greetings"
+          eyebrow={wedding.sections.whatsapp.eyebrow}
           title={
             <>
-              <T>Send Your Love & Wishes</T> <span aria-hidden>❤️</span>
+              <T>{wedding.sections.whatsapp.title}</T> <span aria-hidden>❤️</span>
             </>
           }
-          subtitle={<T vars={{ couple: wedding.whatsapp.recipientLabel }}>{"Write a personal note and send it straight to {couple} on WhatsApp"}</T>}
+          subtitle={<T vars={{ couple: wedding.whatsapp.recipientLabel }}>{wedding.sections.whatsapp.subtitle ?? ""}</T>}
         />
         <WhatsAppGreetings />
         <div className="mt-16 text-center">
-          <p className="font-serif text-2xl italic text-ink"><T>Know someone who should see this invitation?</T></p>
+          <p className="font-serif text-2xl italic text-ink"><T>{wedding.sections.whatsapp.shareQuestion}</T></p>
           <ShareInvitation className="mt-5" />
         </div>
       </div>

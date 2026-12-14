@@ -63,7 +63,7 @@ export function GallerySection() {
   return (
     <section id="gallery" aria-labelledby="gallery-title" className="section paper-sand overflow-hidden">
       <div className="container-narrow">
-        <SectionHeading id="gallery-title" eyebrow="Pre-wedding diaries" title={gallery.title} subtitle={gallery.subtitle} />
+        <SectionHeading id="gallery-title" eyebrow={wedding.sections.gallery.eyebrow} title={gallery.title} subtitle={gallery.subtitle} />
         <GalleryClient images={gallery.images} />
         <VideoBlock />
       </div>

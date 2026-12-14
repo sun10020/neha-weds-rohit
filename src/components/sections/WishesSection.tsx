@@ -1,4 +1,5 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { wedding } from "@/config/wedding";
 import { Guestbook } from "./Guestbook";
 
 export function WishesSection() {
@@ -7,9 +8,9 @@ export function WishesSection() {
       <div className="container-narrow">
         <SectionHeading
           id="wishes-title"
-          eyebrow="Digital guestbook"
-          title="Words of Love"
-          subtitle="Leave a note for the couple — every word will be treasured"
+          eyebrow={wedding.sections.guestbook.eyebrow}
+          title={wedding.sections.guestbook.title}
+          subtitle={wedding.sections.guestbook.subtitle}
         />
         <Guestbook />
       </div>

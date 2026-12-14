@@ -16,7 +16,7 @@ export function VenueSection() {
     <section id="venue" aria-labelledby="venue-title" className="section paper-sand overflow-hidden">
       <FloralCorner corner="top-left" className="absolute -left-8 -top-8 w-40 opacity-80 sm:w-56" />
       <div className="container-narrow">
-        <SectionHeading id="venue-title" eyebrow="Wedding venue" title={venue.name} subtitle={venue.city} />
+        <SectionHeading id="venue-title" eyebrow={wedding.sections.venue.eyebrow} title={venue.name} subtitle={venue.city} />
 
         <div className="grid items-stretch gap-8 lg:grid-cols-2">
           <ScrollReveal className="paper gold-frame flex flex-col overflow-hidden rounded-[2rem] shadow-[var(--shadow-card)]">

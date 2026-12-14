@@ -1,7 +1,8 @@
 import { hi } from "./hi";
+import { wedding } from "@/config/wedding";
 
 interface TProps {
-  /** English text — also the lookup key in src/i18n/hi.ts. */
+  /** English text — also the lookup key in src/config/translations.hi.json. */
   children: string;
   /** Explicit Hindi text (e.g. a date formatted in Hindi). Overrides the dictionary. */
   hi?: string;
@@ -18,8 +19,10 @@ function fill(text: string, vars?: Record<string, string | number>) {
  * Works in Server and Client Components.
  */
 export function T({ children, hi: explicit, vars }: TProps) {
-  const en = fill(children, vars);
-  const hindi = explicit ?? (hi[children] !== undefined ? fill(hi[children], vars) : undefined);
+  const source = wedding.uiText?.[children] ?? children;
+  const en = fill(source, vars);
+  const key = hi[children] !== undefined ? children : source;
+  const hindi = explicit ?? (hi[key] !== undefined ? fill(hi[key], vars) : undefined);
   if (hindi === undefined || hindi === en) return <>{en}</>;
   return (
     <>

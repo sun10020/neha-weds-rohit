@@ -20,9 +20,9 @@ export function InvitationCard() {
       <div className="container-narrow">
         <SectionHeading
           id="invitation-title"
-          eyebrow="Wedding invitation"
-          title="You Are Cordially Invited"
-          subtitle="A keepsake for your mantelpiece — print it or save it as a PDF"
+          eyebrow={wedding.sections.invitation.eyebrow}
+          title={wedding.sections.invitation.title}
+          subtitle={wedding.sections.invitation.subtitle}
         />
 
         <ScrollReveal y={40} className="mx-auto max-w-[34rem]">
@@ -57,7 +57,7 @@ export function InvitationCard() {
                     <T>{bride.firstName}</T>
                   </h3>
                   <p className="font-serif text-sm italic text-ink-soft"><T>{bride.parentsLine}</T></p>
-                  <p className="gold-text my-1 font-script text-4xl"><T>with</T></p>
+                  <p className="gold-text my-1 font-script text-4xl"><T>{wedding.sections.invitation.joiner}</T></p>
                   <h3 className="font-script text-[3.2rem] font-normal leading-none text-ink-dark sm:text-6xl">
                     <T>{groom.firstName}</T>
                   </h3>
@@ -83,7 +83,7 @@ export function InvitationCard() {
                     <T>{invitation.rsvpNote}</T>
                   </p>
                   <p className="mt-4 font-serif text-base text-ink-soft">
-                    <T>With best compliments from</T>
+                    <T>{wedding.sections.invitation.complimentsLabel}</T>
                     <span className="block font-semibold text-ink-dark"><T>{invitation.hosts.join(" & ")}</T></span>
                   </p>
                 </div>
