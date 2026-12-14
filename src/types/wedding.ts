@@ -1,4 +1,4 @@
-export type EventId = "mehndi" | "haldi" | "sangeet" | "wedding" | "reception";
+export type EventId = "engagement" | "haldi" | "mehndi" | "sangeet" | "wedding" | "reception";
 
 export interface Person {
   firstName: string;
@@ -26,6 +26,8 @@ export interface Venue {
   mapsQuery: string;
   /** Optional explicit Google Maps link (e.g. a shared place link). */
   mapsUrl?: string;
+  /** Optional precise location ("lat,lng") for the embedded map. Falls back to mapsQuery. */
+  embedQuery?: string;
 }
 
 export interface EventTheme {
@@ -44,10 +46,13 @@ export interface WeddingEvent {
   name: string;
   tagline: string;
   description: string;
-  /** ISO 8601 with offset, e.g. 2027-02-12T16:00:00+05:30 */
-  start: string;
-  end: string;
-  venue: Venue;
+  /** ISO 8601 with offset, e.g. 2027-05-08T10:00:00+05:30. Omit while the date is to be announced. */
+  start?: string;
+  end?: string;
+  /** Omit while the venue is to be announced. */
+  venue?: Venue;
+  /** "celebrated" for events that already happened (shown as a memory, no RSVP/directions). */
+  status?: "upcoming" | "celebrated";
   dressCode?: string;
   theme: EventTheme;
 }

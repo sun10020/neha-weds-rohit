@@ -2,6 +2,7 @@
 
 import { Radio } from "lucide-react";
 import { startTransition, useEffect, useState } from "react";
+import { sectionEnabled } from "@/config/features";
 import { wedding } from "@/config/wedding";
 import { T } from "@/i18n/T";
 import { cn } from "@/lib/utils";
@@ -22,7 +23,7 @@ export function LiveStreamButton({ className }: { className?: string }) {
     return () => window.clearInterval(id);
   }, [url, showFrom, showUntil]);
 
-  if (!url || !live) return null;
+  if (!url || !live || !sectionEnabled("liveStream")) return null;
   return (
     <a
       href={url}

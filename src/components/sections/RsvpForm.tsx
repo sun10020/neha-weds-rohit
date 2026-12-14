@@ -6,6 +6,7 @@ import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { startTransition, useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
+import { rsvpEvents } from "@/config/features";
 import { wedding } from "@/config/wedding";
 import { formatDate } from "@/lib/date-utils";
 import { useInvitedGuest } from "@/lib/invited-guest";
@@ -52,7 +53,7 @@ export function RsvpForm() {
     formState: { errors },
   } = useForm<Values>({
     resolver: zodResolver(schema),
-    defaultValues: { name: "", phone: "", guests: 1, events: wedding.events.map((e) => e.id), dietary: "", message: "" },
+    defaultValues: { name: "", phone: "", guests: 1, events: rsvpEvents.map((e) => e.id), dietary: "", message: "" },
   });
   const attending = useWatch({ control, name: "attending" });
 
@@ -67,7 +68,7 @@ export function RsvpForm() {
       `Name: ${v.name || "-"}`,
       `Attending: ${ATTENDING.find((a) => a.id === v.attending)?.label ?? "-"}`,
       v.attending !== "no" ? `Guests: ${v.guests}` : "",
-      v.attending !== "no" ? `Events: ${wedding.events.filter((e) => v.events.includes(e.id)).map((e) => e.name).join(", ")}` : "",
+      v.attending !== "no" ? `Events: ${rsvpEvents.filter((e) => v.events.includes(e.id)).map((e) => e.name).join(", ")}` : "",
       v.dietary ? `Food: ${v.dietary}` : "",
       v.message ? `Note: ${v.message}` : "",
     ].filter(Boolean);
@@ -188,7 +189,7 @@ export function RsvpForm() {
                   <T>Which celebrations will you attend?</T>
                 </legend>
                 <div className="grid gap-2 sm:grid-cols-2">
-                  {wedding.events.map((e) => (
+                  {rsvpEvents.map((e) => (
                     <label key={e.id} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border border-gold/30 bg-ivory/70 px-4 text-sm font-bold text-ink-dark">
                       <input type="checkbox" value={e.id} className="size-5 accent-[#62694d]" {...register("events")} />
                       <span className="size-2.5 rounded-full" style={{ background: e.theme.primary }} aria-hidden />

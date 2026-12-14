@@ -2,6 +2,7 @@
 
 import { Check, Copy, Download, Eye, EyeOff, FolderOpen, Link2, Users } from "lucide-react";
 import { useMemo, useState } from "react";
+import { rsvpEvents } from "@/config/features";
 import { wedding } from "@/config/wedding";
 import type { RsvpRecord, WishRecord } from "@/types/upload";
 import { eventLabel } from "@/lib/upload-validation";
@@ -35,7 +36,7 @@ export function RsvpPanel({ rsvps }: { rsvps: RsvpRecord[] }) {
   const maybe = latest.filter((r) => r.attending === "maybe");
   const no = latest.filter((r) => r.attending === "no");
   const headcount = yes.reduce((s, r) => s + r.guests, 0);
-  const perEvent = wedding.events.map((e) => ({
+  const perEvent = rsvpEvents.map((e) => ({
     name: e.name,
     guests: yes.filter((r) => r.events.includes(e.id)).reduce((s, r) => s + r.guests, 0),
   }));

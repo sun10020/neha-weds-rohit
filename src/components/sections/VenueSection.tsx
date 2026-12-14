@@ -46,7 +46,7 @@ export function VenueSection() {
           <ScrollReveal delay={0.1} className="paper gold-frame overflow-hidden rounded-[2rem] p-2 shadow-[var(--shadow-card)]">
             <iframe
               title={`Map showing ${venue.name}`}
-              src={googleMapsEmbedUrl(venue.mapsQuery)}
+              src={googleMapsEmbedUrl(venue.embedQuery ?? venue.mapsQuery)}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               className="h-full min-h-80 w-full rounded-[1.6rem] border-0 grayscale-[35%] sepia-[15%]"

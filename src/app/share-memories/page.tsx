@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { BatteryCharging, Clock, Lock, Wifi } from "lucide-react";
+import { notFound } from "next/navigation";
+import { pageEnabled } from "@/config/features";
 import { wedding } from "@/config/wedding";
 import { getUploadPortalStatus } from "@/lib/env";
 import { BackToTop } from "@/components/layout/FloatingControls";
@@ -47,6 +49,7 @@ const TIPS = [
 ];
 
 export default function ShareMemoriesPage() {
+  if (!pageEnabled("shareMemories")) notFound();
   return (
     <>
       <Navbar />

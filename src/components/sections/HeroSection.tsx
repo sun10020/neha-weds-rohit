@@ -1,4 +1,5 @@
 import { CalendarHeart, ChevronDown, MapPin } from "lucide-react";
+import { sectionEnabled } from "@/config/features";
 import { wedding } from "@/config/wedding";
 import { formatLongDate } from "@/lib/date-utils";
 import { T } from "@/i18n/T";
@@ -51,18 +52,24 @@ export function HeroSection() {
             </div>
           </ScrollReveal>
 
-          <ScrollReveal delay={0.15} className="mx-auto mt-10 max-w-md lg:mx-0">
-            <Countdown />
-          </ScrollReveal>
+          {sectionEnabled("countdown") && (
+            <ScrollReveal delay={0.15} className="mx-auto mt-10 max-w-md lg:mx-0">
+              <Countdown />
+            </ScrollReveal>
+          )}
 
           <ScrollReveal delay={0.25} className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
             <LiveStreamButton />
-            <ButtonLink href="#events" variant="primary" size="lg">
-              <T>View Celebrations</T>
-            </ButtonLink>
-            <ButtonLink href="#whatsapp-wishes" variant="whatsapp" size="lg" icon={<WhatsAppIcon className="size-5" />}>
-              <T>Send Wishes on WhatsApp</T>
-            </ButtonLink>
+            {sectionEnabled("events") && (
+              <ButtonLink href="#events" variant="primary" size="lg">
+                <T>View Celebrations</T>
+              </ButtonLink>
+            )}
+            {sectionEnabled("whatsappWishes") && (
+              <ButtonLink href="#whatsapp-wishes" variant="whatsapp" size="lg" icon={<WhatsAppIcon className="size-5" />}>
+                <T>Send Wishes on WhatsApp</T>
+              </ButtonLink>
+            )}
           </ScrollReveal>
         </div>
 

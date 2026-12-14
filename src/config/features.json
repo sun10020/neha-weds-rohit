@@ -1,0 +1,33 @@
+{
+  "$comment": "Turn any page, section or celebration on (true) or off (false). Redeploy after changing.",
+  "pages": {
+    "shareMemories": true
+  },
+  "sections": {
+    "welcomeScreen": true,
+    "hero": true,
+    "countdown": true,
+    "story": true,
+    "events": true,
+    "gallery": true,
+    "invitation": true,
+    "rsvp": true,
+    "whatsappWishes": true,
+    "guestbook": true,
+    "shareMemoriesBanner": true,
+    "venue": true,
+    "liveStream": true,
+    "music": true,
+    "flowerPetals": true,
+    "languageToggle": true,
+    "scrollHint": true
+  },
+  "events": {
+    "engagement": true,
+    "haldi": true,
+    "mehndi": true,
+    "sangeet": true,
+    "wedding": true,
+    "reception": true
+  }
+}

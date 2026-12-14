@@ -2,6 +2,7 @@
  * Upload validation shared by the browser (fast feedback) and the server
  * (authoritative). Never rely on the client-side checks alone.
  */
+import { eventEnabled } from "@/config/features";
 import { wedding } from "@/config/wedding";
 import type { MediaKind, UploadEventId } from "@/types/upload";
 
@@ -13,6 +14,7 @@ export interface UploadEventOption {
 }
 
 const FOLDER_NAMES: Record<UploadEventId, string> = {
+  engagement: "Engagement",
   mehndi: "Mehndi",
   haldi: "Haldi",
   sangeet: "Sangeet",
@@ -21,15 +23,19 @@ const FOLDER_NAMES: Record<UploadEventId, string> = {
   other: "Other",
 };
 
-export const UPLOAD_EVENTS: UploadEventOption[] = [
+/** Every celebration (used for server validation and Drive folders). */
+const ALL_UPLOAD_EVENTS: UploadEventOption[] = [
   ...wedding.events.map((e) => ({ id: e.id, label: e.name, folder: FOLDER_NAMES[e.id] })),
   { id: "other", label: "Other / Candid moments", folder: FOLDER_NAMES.other },
 ];
 
-export const UPLOAD_EVENT_IDS = UPLOAD_EVENTS.map((e) => e.id) as [UploadEventId, ...UploadEventId[]];
+/** Celebrations guests can choose when uploading (respects features.json). */
+export const UPLOAD_EVENTS: UploadEventOption[] = ALL_UPLOAD_EVENTS.filter((e) => e.id === "other" || eventEnabled(e.id));
+
+export const UPLOAD_EVENT_IDS = ALL_UPLOAD_EVENTS.map((e) => e.id) as [UploadEventId, ...UploadEventId[]];
 
 export function eventLabel(id: string): string {
-  return UPLOAD_EVENTS.find((e) => e.id === id)?.label ?? "Other";
+  return ALL_UPLOAD_EVENTS.find((e) => e.id === id)?.label ?? "Other";
 }
 
 export function eventFolder(id: UploadEventId): string {

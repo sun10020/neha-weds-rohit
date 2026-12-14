@@ -12,6 +12,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { sectionEnabled } from "@/config/features";
 import { wedding } from "@/config/wedding";
 import { INTRO_STORAGE_KEY } from "@/lib/constants";
 
@@ -41,7 +42,8 @@ export function useOptionalExperience(): ExperienceContextValue | null {
 
 export function ExperienceProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [introDone, setIntroDone] = useState(false);
+  // With the welcome screen switched off (features.json) the site opens straight away.
+  const [introDone, setIntroDone] = useState(!sectionEnabled("welcomeScreen"));
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [musicAvailable, setMusicAvailable] = useState(true);
   const [burstKey, setBurstKey] = useState(0);
@@ -64,7 +66,7 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
 
   const startMusic = useCallback(() => {
     const audio = audioRef.current;
-    if (!audio || !musicAvailable) return;
+    if (!audio || !musicAvailable || !sectionEnabled("music")) return;
     audio.volume = wedding.music.volume;
     audio.play().then(
       () => setMusicPlaying(true),

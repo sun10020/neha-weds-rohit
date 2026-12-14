@@ -1,5 +1,6 @@
 import { Camera, Heart } from "lucide-react";
 import Link from "next/link";
+import { pageEnabled, rsvpEvents, sectionEnabled } from "@/config/features";
 import { wedding } from "@/config/wedding";
 import { formatDate } from "@/lib/date-utils";
 import { FloralCorner } from "@/components/illustrations/FloralCorner";
@@ -11,16 +12,18 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { ShareInvitation } from "@/components/sections/ShareInvitation";
 import { T } from "@/i18n/T";
 
+const SHOW_MEMORIES = pageEnabled("shareMemories");
+const SHOW_WHATSAPP = sectionEnabled("whatsappWishes");
 const LINKS = [
-  { href: "/#story", label: "Our Story" },
-  { href: "/#events", label: "Celebrations" },
-  { href: "/#gallery", label: "Gallery" },
-  { href: "/#invitation", label: "Invitation" },
-  { href: "/#rsvp", label: "RSVP" },
-  { href: "/#whatsapp-wishes", label: "Send Wishes" },
-  { href: "/#venue", label: "Venue" },
-  { href: "/share-memories", label: "Share Memories" },
-];
+  { href: "/#story", label: "Our Story", show: sectionEnabled("story") },
+  { href: "/#events", label: "Celebrations", show: sectionEnabled("events") },
+  { href: "/#gallery", label: "Gallery", show: sectionEnabled("gallery") },
+  { href: "/#invitation", label: "Invitation", show: sectionEnabled("invitation") },
+  { href: "/#rsvp", label: "RSVP", show: sectionEnabled("rsvp") && rsvpEvents.length > 0 },
+  { href: "/#whatsapp-wishes", label: "Send Wishes", show: SHOW_WHATSAPP },
+  { href: "/#venue", label: "Venue", show: sectionEnabled("venue") },
+  { href: "/share-memories", label: "Share Memories", show: SHOW_MEMORIES },
+].filter((l) => l.show);
 
 /** Closing message + footer. */
 export function Footer() {
@@ -46,12 +49,16 @@ export function Footer() {
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <ButtonLink href="/#whatsapp-wishes" variant="whatsapp" icon={<WhatsAppIcon className="size-5" />}>
-              <T>Send Wishes on WhatsApp</T>
-            </ButtonLink>
-            <ButtonLink href="/share-memories" variant="outline" icon={<Camera className="size-4" aria-hidden />}>
-              <T>Share Memories</T>
-            </ButtonLink>
+            {SHOW_WHATSAPP && (
+              <ButtonLink href="/#whatsapp-wishes" variant="whatsapp" icon={<WhatsAppIcon className="size-5" />}>
+                <T>Send Wishes on WhatsApp</T>
+              </ButtonLink>
+            )}
+            {SHOW_MEMORIES && (
+              <ButtonLink href="/share-memories" variant="outline" icon={<Camera className="size-4" aria-hidden />}>
+                <T>Share Memories</T>
+              </ButtonLink>
+            )}
           </div>
           <ShareInvitation compact className="mt-3" />
         </ScrollReveal>

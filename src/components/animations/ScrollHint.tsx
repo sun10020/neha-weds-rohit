@@ -20,7 +20,7 @@ export function ScrollHint() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const go = () => document.getElementById("story")?.scrollIntoView({ behavior: "smooth" });
+  const go = () => window.scrollBy({ top: window.innerHeight * 0.85, behavior: "smooth" });
 
   return (
     <AnimatePresence>

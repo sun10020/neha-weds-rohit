@@ -1,6 +1,7 @@
 "use client";
 
 import { Languages } from "lucide-react";
+import { sectionEnabled } from "@/config/features";
 import { cn } from "@/lib/utils";
 import { setLang, useLang } from "./client";
 
@@ -8,6 +9,7 @@ import { setLang, useLang } from "./client";
 export function LanguageToggle({ className }: { className?: string }) {
   const lang = useLang();
   const next = lang === "hi" ? "en" : "hi";
+  if (!sectionEnabled("languageToggle")) return null;
   return (
     <button
       type="button"

@@ -3,6 +3,8 @@
 A premium, interactive Indian wedding invitation built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4** and **Framer Motion**, ready for **Vercel**. Guests can open an animated envelope, follow a live countdown, explore every celebration, browse the gallery, print the formal invitation, send wishes on WhatsApp, sign the guestbook, find the venue, and **upload their photos and videos straight into the couple's private Google Drive**.
 
 > All names, dates, venues and photos are configured in **one file**: [`src/config/wedding.ts`](src/config/wedding.ts). No component needs to change.
+>
+> Every page, section and celebration can be switched on or off in [`src/config/features.json`](src/config/features.json) (all `true` by default). Set a flag to `false` and redeploy — the block, its menu link and footer link disappear. `pages.shareMemories: false` turns `/share-memories` into a 404.
 
 ---
 

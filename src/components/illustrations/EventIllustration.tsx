@@ -171,9 +171,28 @@ function Reception({ t }: { t: EventTheme }) {
   );
 }
 
+function Engagement({ t }: { t: EventTheme }) {
+  return (
+    <>
+      <circle cx="100" cy="84" r="64" fill="url(#g-wash)" filter="url(#wc-soft)" />
+      <circle cx="84" cy="92" r="26" fill="none" stroke="url(#g-gold)" strokeWidth="6" />
+      <circle cx="116" cy="92" r="26" fill="none" stroke="url(#g-gold)" strokeWidth="6" />
+      <path d="M108,62 L116,52 L124,62 L116,70Z" fill="#fff8ec" stroke={t.primary} strokeWidth="1.4" />
+      <path d="M110,58 L122,58" stroke={t.primary} strokeWidth="0.8" />
+      <Sparkle x={140} y={44} s={0.8} color={t.secondary} />
+      <Sparkle x={58} y={50} s={0.6} color={t.primary} />
+      <Rose x={46} y={136} scale={0.55} variant="blush" />
+      <Rose x={154} y={136} scale={0.55} />
+      <Leaf x={60} y={142} rotate={-10} length={26} light />
+      <Leaf x={140} y={142} rotate={-170} length={26} />
+    </>
+  );
+}
+
 export function EventIllustration({ id, theme, className }: { id: EventId; theme: EventTheme; className?: string }) {
   return (
     <svg viewBox="0 0 200 160" aria-hidden="true" className={cn("overflow-visible", className)}>
+      {id === "engagement" && <Engagement t={theme} />}
       {id === "mehndi" && <Mehndi t={theme} />}
       {id === "haldi" && <Haldi t={theme} />}
       {id === "sangeet" && <Sangeet t={theme} />}

@@ -1,3 +1,4 @@
+import { pageEnabled, sectionEnabled } from "@/config/features";
 import { AmbientPetals } from "@/components/animations/AmbientPetals";
 import { ScrollHint } from "@/components/animations/ScrollHint";
 import { WelcomeScreen } from "@/components/intro/WelcomeScreen";
@@ -16,27 +17,28 @@ import { VenueSection } from "@/components/sections/VenueSection";
 import { WhatsAppSection } from "@/components/sections/WhatsAppSection";
 import { WishesSection } from "@/components/sections/WishesSection";
 
+/** Every block can be switched off in src/config/features.json. */
 export default function HomePage() {
   return (
     <ExperienceProvider>
-      <WelcomeScreen />
+      {sectionEnabled("welcomeScreen") && <WelcomeScreen />}
       <Navbar />
       <main id="main">
-        <HeroSection />
-        <OurStory />
-        <EventSection />
-        <GallerySection />
-        <InvitationCard />
-        <RsvpSection />
-        <WhatsAppSection />
-        <WishesSection />
-        <ShareMemoriesCta />
-        <VenueSection />
+        {sectionEnabled("hero") && <HeroSection />}
+        {sectionEnabled("story") && <OurStory />}
+        {sectionEnabled("events") && <EventSection />}
+        {sectionEnabled("gallery") && <GallerySection />}
+        {sectionEnabled("invitation") && <InvitationCard />}
+        {sectionEnabled("rsvp") && <RsvpSection />}
+        {sectionEnabled("whatsappWishes") && <WhatsAppSection />}
+        {sectionEnabled("guestbook") && <WishesSection />}
+        {sectionEnabled("shareMemoriesBanner") && pageEnabled("shareMemories") && <ShareMemoriesCta />}
+        {sectionEnabled("venue") && <VenueSection />}
       </main>
       <Footer />
-      <AmbientPetals />
-      <ScrollHint />
-      <MusicToggle />
+      {sectionEnabled("flowerPetals") && <AmbientPetals />}
+      {sectionEnabled("scrollHint") && <ScrollHint />}
+      {sectionEnabled("music") && <MusicToggle />}
       <BackToTop />
     </ExperienceProvider>
   );

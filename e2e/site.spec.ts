@@ -44,13 +44,16 @@ test.describe("Homepage sections", () => {
     expect(await timer.textContent()).not.toBe(first);
   });
 
-  test("all five celebrations render with directions and calendar links", async ({ page }) => {
-    for (const id of ["mehndi", "haldi", "sangeet", "wedding", "reception"]) {
+  test("celebrations render with directions and calendar links", async ({ page }) => {
+    for (const id of ["haldi", "mehndi", "sangeet", "wedding"]) {
       const card = page.locator(`#event-${id}`);
       await expect(card).toBeAttached();
       await expect(card.getByRole("link", { name: /directions/i })).toHaveAttribute("href", /google\.com\/maps/);
       await expect(card.getByRole("link", { name: /add to calendar/i })).toHaveAttribute("href", /calendar\.google\.com/);
     }
+    await expect(page.locator("#event-engagement")).toContainText("Celebrated");
+    await expect(page.locator("#event-reception")).toContainText("Date to be announced");
+    await expect(page.locator("#event-reception").getByRole("link", { name: /add to calendar/i })).toHaveCount(0);
   });
 
   test("gallery lightbox navigates and closes", async ({ page }) => {

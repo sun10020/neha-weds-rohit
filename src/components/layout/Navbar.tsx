@@ -5,6 +5,7 @@ import { Menu, X, Camera } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { pageEnabled, rsvpEvents, sectionEnabled, type SectionFlag } from "@/config/features";
 import { wedding } from "@/config/wedding";
 import { cn } from "@/lib/utils";
 import { FloralCorner } from "@/components/illustrations/FloralCorner";
@@ -13,16 +14,19 @@ import { useT } from "@/i18n/client";
 import { LanguageToggle } from "@/i18n/LanguageToggle";
 import { T } from "@/i18n/T";
 
-const SECTIONS = [
-  { id: "home", label: "Home" },
-  { id: "story", label: "Our Story" },
-  { id: "events", label: "Celebrations" },
-  { id: "gallery", label: "Gallery" },
-  { id: "invitation", label: "Invitation" },
-  { id: "rsvp", label: "RSVP" },
-  { id: "wishes", label: "Wishes" },
-  { id: "venue", label: "Venue" },
-] as const;
+const SECTIONS = (
+  [
+    { id: "home", label: "Home", flag: "hero" },
+    { id: "story", label: "Our Story", flag: "story" },
+    { id: "events", label: "Celebrations", flag: "events" },
+    { id: "gallery", label: "Gallery", flag: "gallery" },
+    { id: "invitation", label: "Invitation", flag: "invitation" },
+    { id: "rsvp", label: "RSVP", flag: "rsvp" },
+    { id: "wishes", label: "Wishes", flag: "guestbook" },
+    { id: "venue", label: "Venue", flag: "venue" },
+  ] as const satisfies ReadonlyArray<{ id: string; label: string; flag: SectionFlag }>
+).filter((s) => sectionEnabled(s.flag) && (s.id !== "rsvp" || rsvpEvents.length > 0));
+const SHOW_MEMORIES = pageEnabled("shareMemories");
 
 export function Navbar() {
   const pathname = usePathname();
@@ -101,7 +105,7 @@ export function Navbar() {
                   href={href(s.id)}
                   aria-current={isHome && active === s.id ? "true" : undefined}
                   className={cn(
-                    "relative rounded-full px-2.5 py-2 text-[0.8rem] font-bold uppercase tracking-[0.12em] text-ink transition-colors hover:text-gold-dark",
+                    "relative whitespace-nowrap rounded-full px-2 py-2 text-[0.78rem] font-bold uppercase tracking-[0.1em] text-ink transition-colors hover:text-gold-dark",
                     isHome && active === s.id && "text-gold-dark",
                   )}
                 >
@@ -116,16 +120,18 @@ export function Navbar() {
 
           <div className="flex items-center gap-2">
             <LanguageToggle className="hidden sm:inline-flex" />
-            <Link
-              href="/share-memories"
-              className={cn(
-                "hidden min-h-10 items-center gap-2 rounded-full border border-gold/60 px-4 text-[0.8rem] font-bold uppercase tracking-[0.12em] text-ink-dark transition hover:bg-gold hover:text-ivory sm:inline-flex",
-                pathname === "/share-memories" && "bg-gold text-ivory",
-              )}
-            >
-              <Camera aria-hidden className="size-4" />
-              <T>Share Memories</T>
-            </Link>
+            {SHOW_MEMORIES && (
+              <Link
+                href="/share-memories"
+                className={cn(
+                  "hidden min-h-10 items-center gap-2 whitespace-nowrap rounded-full border border-gold/60 px-4 text-[0.8rem] font-bold uppercase tracking-[0.12em] text-ink-dark transition hover:bg-gold hover:text-ivory sm:inline-flex",
+                  pathname === "/share-memories" && "bg-gold text-ivory",
+                )}
+              >
+                <Camera aria-hidden className="size-4" />
+                <T>Share Memories</T>
+              </Link>
+            )}
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
@@ -189,15 +195,17 @@ export function Navbar() {
                   </Link>
                 </motion.li>
               ))}
-              <motion.li initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
-                <Link
-                  href="/share-memories"
-                  onClick={() => setMenuOpen(false)}
-                  className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-olive px-7 font-bold text-ivory shadow"
-                >
-                  <Camera aria-hidden className="size-5" /> <T>Share Memories</T>
-                </Link>
-              </motion.li>
+              {SHOW_MEMORIES && (
+                <motion.li initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
+                  <Link
+                    href="/share-memories"
+                    onClick={() => setMenuOpen(false)}
+                    className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-olive px-7 font-bold text-ivory shadow"
+                  >
+                    <Camera aria-hidden className="size-5" /> <T>Share Memories</T>
+                  </Link>
+                </motion.li>
+              )}
             </ul>
           </motion.div>
         )}

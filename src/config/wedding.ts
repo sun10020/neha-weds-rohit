@@ -13,13 +13,25 @@
  *  • Secrets (Google credentials, passwords) NEVER go here — use
  *    environment variables (see .env.example).
  */
-import type { WeddingConfig } from "@/types/wedding";
+import type { Venue, WeddingConfig } from "@/types/wedding";
 
-const PALACE = {
-  name: "Rajmahal Heritage Palace",
-  addressLines: ["12 Lake Palace Road", "Near Gangaur Ghat"],
-  city: "Udaipur, Rajasthan 313001, India",
-  mapsQuery: "City Palace Udaipur Rajasthan",
+
+const GREEN_AURA: Venue = {
+  name: "The Green Aura – By Shakti Tent",
+  addressLines: ["Near Crowne Plaza Hotel & Reliance Smart Bazaar", "Swarn Jayanti Park, Sector 10, Rohini"],
+  city: "Delhi, 110085, India",
+  mapsQuery: "The Green Aura By Shakti Tent, Delhi",
+  mapsUrl: "https://www.google.com/maps/place/The+Green+Aura+-+By+-+Shakti+Tent/@28.7195053,77.1137421,17z",
+  embedQuery: "28.7195053,77.1137421",
+};
+
+const BANSAL_BHAWAN: Venue = {
+  name: "Bansal Bhawan",
+  addressLines: ["A-7, near Rockfield Public School", "Pocket 5, Sector 16, Rohini"],
+  city: "Delhi, 110089, India",
+  mapsQuery: "Bansal Bhawan, Delhi",
+  mapsUrl: "https://www.google.com/maps/place/Bansal+Bhawan/@28.7345671,77.1251298,17z",
+  embedQuery: "28.7345671,77.1251298",
 };
 
 export const wedding: WeddingConfig = {
@@ -50,7 +62,7 @@ export const wedding: WeddingConfig = {
     },
   },
   hashtag: "#RohitWedsNeha",
-  weddingDate: "2027-02-14T18:30:00+05:30",
+  weddingDate: "2027-05-09T19:00:00+05:30",
   timezone: "Asia/Kolkata",
   locale: "en-IN",
 
@@ -104,10 +116,10 @@ export const wedding: WeddingConfig = {
       },
       {
         id: "engagement",
-        title: "The Proposal",
-        dateLabel: "December 2025",
+        title: "The Engagement",
+        dateLabel: "18 April 2026",
         description:
-          "At sunrise on the ghats of Udaipur — where it all began for her grandparents — he knelt with a ring and a borrowed umbrella. She said yes before he finished the question.",
+          "Surrounded by both our families, we exchanged rings and promises — the day two families officially became one.",
         icon: "ring",
       },
       {
@@ -121,7 +133,7 @@ export const wedding: WeddingConfig = {
       {
         id: "forever",
         title: "Forever Begins",
-        dateLabel: "14 February 2027",
+        dateLabel: "9 May 2027",
         description:
           "And now, surrounded by everyone we love, we take the seven pheras and begin our happily ever after.",
         icon: "heart",
@@ -129,18 +141,18 @@ export const wedding: WeddingConfig = {
     ],
   },
 
+  // ⏰ Times below are placeholders — update them once the muhurat / schedule is fixed.
   events: [
     {
-      id: "mehndi",
-      name: "Mehndi Ceremony",
-      tagline: "Henna, laughter & love",
+      id: "engagement",
+      name: "Engagement",
+      tagline: "Rings, blessings & promises",
       description:
-        "An afternoon of intricate henna, folk songs and sweet beginnings as the bride's hands bloom with the colours of love.",
-      start: "2027-02-12T16:00:00+05:30",
-      end: "2027-02-12T20:00:00+05:30",
-      venue: { ...PALACE, name: "The Garden Courtyard, Rajmahal Heritage Palace" },
-      dressCode: "Shades of green & floral prints",
-      theme: { primary: "#4E6B3A", secondary: "#A3B18A", background: "#EEF2E3", text: "#2F3B24" },
+        "The day we exchanged rings in front of our families — the beautiful beginning of this celebration.",
+      start: "2026-04-18T18:00:00+05:30",
+      end: "2026-04-18T22:00:00+05:30",
+      status: "celebrated",
+      theme: { primary: "#7A5C8E", secondary: "#C9A45C", background: "#F3EEF6", text: "#3B2A47" },
     },
     {
       id: "haldi",
@@ -148,11 +160,23 @@ export const wedding: WeddingConfig = {
       tagline: "Turmeric & marigolds",
       description:
         "A golden morning of turmeric, marigolds and blessings — get ready for joyful chaos, splashes of yellow and plenty of laughter.",
-      start: "2027-02-13T10:00:00+05:30",
-      end: "2027-02-13T13:00:00+05:30",
-      venue: { ...PALACE, name: "Lakeside Lawns, Rajmahal Heritage Palace" },
+      start: "2027-05-08T10:00:00+05:30",
+      end: "2027-05-08T13:00:00+05:30",
+      venue: BANSAL_BHAWAN,
       dressCode: "Yellow & sunshine hues",
       theme: { primary: "#B9770E", secondary: "#F2C14E", background: "#FFF5D9", text: "#5A3A07" },
+    },
+    {
+      id: "mehndi",
+      name: "Mehndi Ceremony",
+      tagline: "Henna, laughter & love",
+      description:
+        "An afternoon of intricate henna, folk songs and sweet beginnings as the bride's hands bloom with the colours of love.",
+      start: "2027-05-08T14:00:00+05:30",
+      end: "2027-05-08T18:00:00+05:30",
+      venue: BANSAL_BHAWAN,
+      dressCode: "Shades of green & floral prints",
+      theme: { primary: "#4E6B3A", secondary: "#A3B18A", background: "#EEF2E3", text: "#2F3B24" },
     },
     {
       id: "sangeet",
@@ -160,9 +184,9 @@ export const wedding: WeddingConfig = {
       tagline: "Music, dance & celebration",
       description:
         "An evening of music, dance and dazzling performances as our two families take the stage — bring your best moves!",
-      start: "2027-02-13T19:00:00+05:30",
-      end: "2027-02-13T23:30:00+05:30",
-      venue: { ...PALACE, name: "Durbar Hall, Rajmahal Heritage Palace" },
+      start: "2027-05-08T19:00:00+05:30",
+      end: "2027-05-08T23:30:00+05:30",
+      venue: BANSAL_BHAWAN,
       dressCode: "Festive glamour — pinks & golds",
       theme: { primary: "#B04A6F", secondary: "#C9A45C", background: "#FCEBEF", text: "#4D1F30" },
     },
@@ -172,9 +196,9 @@ export const wedding: WeddingConfig = {
       tagline: "Seven vows, one forever",
       description:
         "Under the sacred mandap, with the holy fire as our witness, we take the seven pheras and promise each other a lifetime.",
-      start: "2027-02-14T18:30:00+05:30",
-      end: "2027-02-14T23:00:00+05:30",
-      venue: { ...PALACE, name: "The Palace Gardens, Rajmahal Heritage Palace" },
+      start: "2027-05-09T19:00:00+05:30",
+      end: "2027-05-09T23:59:00+05:30",
+      venue: GREEN_AURA,
       dressCode: "Traditional Indian attire",
       theme: { primary: "#8E1F2B", secondary: "#B69A62", background: "#FFFDF7", text: "#3F1218" },
     },
@@ -184,14 +208,7 @@ export const wedding: WeddingConfig = {
       tagline: "An elegant evening together",
       description:
         "Join us for an elegant evening of dinner, toasts and dancing as we celebrate as husband and wife for the very first time.",
-      start: "2027-02-15T19:30:00+05:30",
-      end: "2027-02-15T23:30:00+05:30",
-      venue: {
-        name: "Crystal Ballroom, The Lakeview Grand",
-        addressLines: ["45 Fateh Sagar Road"],
-        city: "Udaipur, Rajasthan 313004, India",
-        mapsQuery: "Fateh Sagar Lake Udaipur Rajasthan",
-      },
+      // Date & venue to be announced — add `start`, `end` and `venue` when fixed.
       dressCode: "Cocktail / Indo-western elegance",
       theme: { primary: "#9C6B5A", secondary: "#E3B9B4", background: "#F9EFE8", text: "#4A3027" },
     },
@@ -224,14 +241,14 @@ export const wedding: WeddingConfig = {
     request:
       "request the honour of your presence with family at the auspicious wedding ceremony of their beloved children",
     closing: "Your gracious presence and blessings will make our celebration complete.",
-    rsvpNote: "Kindly confirm your presence by 15 January 2027",
+    rsvpNote: "Kindly confirm your presence by 20 April 2027",
     hosts: ["The Chaturvedi Family", "The Gupta Family"],
   },
 
   venue: {
-    ...PALACE,
+    ...GREEN_AURA,
     description:
-      "Overlooking the shimmering waters of Lake Pichola, the palace's courtyards, gardens and durbar hall will host every celebration of our wedding weekend.",
+      "Our wedding ceremony will take place at The Green Aura. The Haldi, Mehndi and Sangeet on 8 May will be held at Bansal Bhawan — see each celebration above for directions.",
     photo: {
       src: "/images/venue/venue.svg",
       alt: "Wedding venue — photograph placeholder",
@@ -239,20 +256,15 @@ export const wedding: WeddingConfig = {
       height: 800,
       placeholder: true,
     },
-    parking: [
-      "Complimentary valet parking at the main palace gate.",
-      "Additional parking at the Lake Palace Road public lot (3 min walk).",
-      "Golf-cart shuttles run between the parking lot and the venue every 10 minutes.",
-    ],
+    // ✏️ Placeholder guidance — update with real parking / travel details.
+    parking: ["Parking is available at the venue.", "Please follow the signs or ask our team at the entrance for help."],
     travel: [
-      { title: "By Air", detail: "Maharana Pratap Airport (UDR) is 25 km away — about 40 minutes by car." },
-      { title: "By Train", detail: "Udaipur City Railway Station (UDZ) is 4 km away — about 15 minutes by car." },
-      { title: "Local Transport", detail: "Pre-paid taxis and app cabs are available. Our team can arrange pickups — just let us know." },
+      { title: "By Air", detail: "Indira Gandhi International Airport (DEL) — about an hour by car, depending on traffic." },
+      { title: "By Train / Metro", detail: "Use Google Maps directions from your station; app cabs are the easiest option." },
+      { title: "Local Transport", detail: "App cabs and autos are readily available. Let the family know if you need a pickup." },
     ],
-    accommodation:
-      "Rooms are reserved for out-station guests at the palace and The Lakeview Grand. Please contact the family to confirm your stay.",
+    accommodation: "Out-station guests, please contact the family to arrange your stay.",
   },
-
   whatsapp: {
     // ⚠️ Dummy number — replace with the couple's WhatsApp number (country code + number, digits only).
     phoneNumber: "910000000000",
@@ -292,7 +304,7 @@ export const wedding: WeddingConfig = {
       },
     ],
     shareMessage:
-      "You're invited! 💌 Neha & Rohit are getting married on 14 February 2027 in Udaipur. View the wedding invitation:",
+      "You're invited! 💌 Neha & Rohit are getting married on 9 May 2027 in Delhi. View the wedding invitation:",
   },
 
   guestbook: {
@@ -317,7 +329,7 @@ export const wedding: WeddingConfig = {
 
   rsvp: {
     enabled: true,
-    deadline: "2027-01-15T23:59:00+05:30",
+    deadline: "2027-04-20T23:59:00+05:30",
     maxGuests: 8,
     dietaryOptions: ["Vegetarian", "Jain", "Vegan", "Non-vegetarian", "No preference"],
   },
@@ -326,8 +338,8 @@ export const wedding: WeddingConfig = {
     // Paste your YouTube Live / Zoom / Google Meet link to show a "Watch live" button during the ceremony.
     url: "",
     label: "Watch the pheras live",
-    showFrom: "2027-02-14T17:30:00+05:30",
-    showUntil: "2027-02-15T01:00:00+05:30",
+    showFrom: "2027-05-09T18:00:00+05:30",
+    showUntil: "2027-05-10T02:00:00+05:30",
   },
 
   music: {
@@ -356,9 +368,9 @@ export const wedding: WeddingConfig = {
   },
 
   seo: {
-    title: "Neha & Rohit — Wedding Invitation · 14 February 2027",
+    title: "Neha & Rohit — Wedding Invitation · 9 May 2027",
     description:
-      "With the blessings of Lord Ganesha, Neha Chaturvedi and Rohit Gupta invite you to celebrate their wedding in Udaipur, 12–15 February 2027.",
+      "With the blessings of Lord Ganesha, Neha Chaturvedi and Rohit Gupta invite you to celebrate their wedding in Delhi, 8–9 May 2027.",
   },
 };
 
